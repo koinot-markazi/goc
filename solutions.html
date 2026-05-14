@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<title>Решения · GOC-UZ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@400;500;600;700;800;900&family=Manrope:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .breadcrumb-row {  padding: 32px 120px 0; background: var(--offwhite); }
+  .breadcrumb {  display: flex; gap: 14px;  align-items: center;
+  font-family: "JetBrains Mono", monospace; font-size: 11px;  letter-spacing: 0.88px; color: var(--muted);
+  }
+  .breadcrumb a {  color: var(--muted); text-decoration: none; }
+  .breadcrumb a:hover {  color: var(--ink); }
+  .breadcrumb .sep {  color: var(--cyan); }
+  .breadcrumb .current {  color: var(--ink); }
+
+  .sol-hero {  padding: 64px 120px 96px;
+  display: grid; grid-template-columns: 1.1fr 1fr;  gap: 80px;
+  background: var(--offwhite);
+  }
+  .sol-h1 {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700; font-size: 112px;  line-height: 1;
+  letter-spacing: -2.2px; color: var(--ink);  margin: 16px 0 0;
+  white-space: pre-line;
+  }
+  .sol-h1 .muted-word {  color: var(--muted); }
+  .sol-intro {  font-size: 16px; line-height: 30px;  color: var(--ink-2);
+  max-width: 560px; align-self: end;
+  }
+  .sol-hero-meta {  grid-column: 1 / -1;
+  margin-top: 64px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  }
+  .sol-hero-meta div {  padding: 0 24px; border-left: 1px solid var(--border); }
+  .sol-hero-meta div:first-child {  border-left: none; padding-left: 0; }
+  .sol-hero-meta .lbl {  font-family: "JetBrains Mono", monospace; font-size: 11px;  letter-spacing: 1.1px; color: var(--muted);  margin-bottom: 8px;
+  }
+  .sol-hero-meta .val {  font-family: "Archivo", sans-serif; font-weight: 800;  font-size: 32px; line-height: 1;  letter-spacing: -0.6px; color: var(--ink);
+  }
+  .sol-hero-meta .sub {  margin-top: 4px;
+  font-family: "JetBrains Mono", monospace; font-size: 11px;  color: var(--muted);
+  }
+
+  /* TILES */
+  .tiles {  padding: 0 120px 96px;
+  background: var(--offwhite);
+  }
+  .tiles-head {  display: grid; grid-template-columns: 390px 500px 1fr;  gap: 64px; align-items: end;  margin-bottom: 32px;
+  }
+  .approach .tiles-head {  grid-template-columns: 600px 500px 1fr; }
+  .sec-num {  font-family: "JetBrains Mono", monospace; font-size: 11px;  letter-spacing: 1.32px; color: var(--muted);
+  }
+  .sec-title {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700; font-size: 56px;  line-height: 56px;
+  letter-spacing: -1.1px; color: var(--ink);  margin: 8px 0 0;
+  white-space: pre-line;
+  }
+  .sec-lead {  font-size: 16px; line-height: 26px;  color: var(--ink-2); margin: 0; }
+  .tiles-grid {  background: var(--cyan);
+  display: grid; grid-template-columns: repeat(2, 1fr);  gap: 0px;
+  border: 1px solid var(--cyan);
+  }
+  .tile {  background: #fff; padding: 40px;  position: relative; min-height: 520px;  display: flex; flex-direction: column;  cursor: pointer; overflow: hidden;  text-decoration: none; color: inherit;
+  }
+  .tile .ttop {  display: flex; justify-content: space-between;  align-items: start; }
+  .tile .num {  font-family: "JetBrains Mono", monospace; font-size: 11px;  letter-spacing: 1.1px; color: var(--cyan); }
+  .tile .badge {  border: 1px solid var(--border); border-radius: 100px;  padding: 4px 8px; font-family: "JetBrains Mono", monospace;  font-size: 12px; letter-spacing: 0.8px;  color: var(--muted);
+  }
+  .tile .timg {  position: relative; margin: 32px -40px 0;  aspect-ratio: 16 / 9; background: var(--beige);  overflow: hidden;
+  }
+  .tile .timg img {  position: absolute; inset: 0;  width: 100%; height: 100%;  object-fit: cover; transition: transform .3s;
+  }
+  .tile:hover .timg img {  transform: scale(1.04); }
+  .tile h3 {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700; font-size: 38px;  line-height: 40px;
+  letter-spacing: -0.8px; color: var(--ink);  margin: 32px 0 0;
+  }
+  .tile p {  margin: 8px 0 0; font-size: 15px;  line-height: 24px; color: var(--muted);  max-width: 460px;
+  }
+  .tile .tspecs {  margin-top: auto; padding-top: 24px;  display: flex; gap: 24px;  flex-wrap: wrap;
+  font-family: "JetBrains Mono", monospace; font-size: 11px;  letter-spacing: 0.88px; color: var(--muted);  border-top: 1px solid var(--border);
+  }
+  .tile .tspecs .v {  color: var(--ink); font-weight: 500; }
+  .tile .tcta {  margin-top: 24px; height: 44px;  border: 1px solid var(--cyan);
+  display: flex; align-items: center;  justify-content: space-between;
+  padding: 0 16px;
+  font-family: "JetBrains Mono", monospace; font-size: 11px;  letter-spacing: 0.88px; color: var(--cyan-soft);
+  }
+  .tile:hover .tcta {  background: var(--cyan); color: var(--ink); }
+
+  /* APPROACH STEPS */
+  .approach {  background: var(--ink); color: #fff;  padding: 120px 120px;
+  }
+  .approach .sec-title {  color: #fff; }
+  .approach .sec-num {  color: rgba(255,255,255,0.6); }
+  .steps-grid {  margin-top: 48px;
+  display: grid; grid-template-columns: repeat(4, 1fr);  gap: 0px; background: rgba(255,255,255,0.1);  border: 1px solid rgba(255,255,255,0.1);
+  }
+  .step {  background: var(--ink); padding: 36px 32px;  display: flex; flex-direction: column;  gap: 16px;
+  min-height: 320px;
+  }
+  .step .snum {  font-family: "Archivo", sans-serif; font-weight: 900;  font-size: 80px;
+  line-height: 0.8; color: var(--cyan);  letter-spacing: -3px;
+  }
+  .step h4 {  margin: 0; font-family: "Liberation Sans", "Manrope", sans-serif;  font-weight: 700; font-size: 24px;  line-height: 28px;
+  letter-spacing: -0.4px; color: #fff;
+  }
+  .step p {  margin: 0; font-size: 14px;  line-height: 24px; color: rgba(255,255,255,0.65); }
+  .step .tlbl {  margin-top: auto;
+  font-family: "JetBrains Mono", monospace; font-size: 11px;  color: var(--cyan); letter-spacing: 0.88px;
+  }
+
+  /* CASES */
+  .cases {  padding: 120px 120px;
+  background: var(--offwhite);
+  }
+  .case-list {  margin-top: 48px; display: flex;  flex-direction: column; }
+  .case {  display: grid; grid-template-columns: 180px 1fr 280px 200px 160px;  gap: 32px; align-items: center;  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  text-decoration: none; color: inherit;  transition: padding .15s;
+  }
+  .case:last-child {  border-bottom: 1px solid var(--border); }
+  .case:hover {  padding: 24px 16px; background: #fff; }
+  .case .year {  font-family: "JetBrains Mono", monospace; font-size: 13px;  letter-spacing: 1.1px; color: var(--cyan-soft);
+  }
+  .case .title-col h4 {  margin: 0; font-family: "Liberation Sans", "Manrope", sans-serif;  font-weight: 700; font-size: 28px;  line-height: 32px;
+  letter-spacing: -0.5px; color: var(--ink);
+  }
+  .case .title-col .meta {  margin-top: 4px;
+  font-family: "JetBrains Mono", monospace; font-size: 11px;  color: var(--muted); letter-spacing: 0.5px;
+  }
+  .case .client {  font-size: 12px; color: var(--ink-2);
+  }
+  .case .client .lbl {  font-family: "JetBrains Mono", monospace; font-size: 10px;  color: var(--muted); letter-spacing: 0.8px;  display: block; margin-bottom: 4px;
+  }
+  .case .vol {  font-family: "Archivo", sans-serif; font-weight: 700;  font-size: 24px; letter-spacing: -0.4px;  color: var(--ink);
+  }
+  .case .vol .u {  font-family: "JetBrains Mono", monospace; font-size: 11px;  color: var(--muted); margin-left: 4px;
+  }
+  .case .arrow {  text-align: right;
+  font-family: "JetBrains Mono", monospace; font-size: 11px;  color: var(--cyan-soft); letter-spacing: 0.88px;
+  }
+  .case:hover .arrow {  color: var(--ink); }
+
+  /* COMPARE */
+  .compare {  background: #fff; padding: 120px 120px;  border-top: 1px solid var(--border);
+  }
+  .compare-table {  margin-top: 48px;
+  display: grid; grid-template-columns: 280px repeat(4, 1fr);  gap: 0px; background: var(--border);  border: 1px solid var(--border);
+  }
+  .ct-cell {  background: #fff; padding: 20px 24px; }
+  .ct-h {  background: var(--ink); color: #fff;
+  }
+  .ct-h .name {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700; font-size: 19px;  letter-spacing: -0.3px;
+  }
+  .ct-h .tag {  font-family: "JetBrains Mono", monospace; font-size: 10px;  color: var(--cyan); letter-spacing: 0.8px;  margin-top: 4px;
+  }
+  .ct-row-h {  font-family: "JetBrains Mono", monospace; font-size: 11px;  color: var(--muted); letter-spacing: 1.1px;  display: flex; align-items: center;
+  }
+  .ct-v {  font-family: "Liberation Sans", "Inter", sans-serif;
+  font-weight: 600; font-size: 14px;  color: var(--ink);
+  }
+  .ct-v .check {  color: var(--cyan); font-weight: 700; }
+
+  /* CTA */
+  .cta-band {  background: var(--blue); color: #fff;  padding: 80px 120px;
+  display: grid; grid-template-columns: 1fr 480px;  gap: 64px; align-items: center;
+  }
+  .cta-band h2 {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700; font-size: 56px;  line-height: 56px;
+  letter-spacing: -1.1px; color: #fff;  margin: 0;
+  }
+  .cta-band p {  margin: 16px 0 0; color: rgba(255,255,255,0.85);  font-size: 16px; line-height: 26px;  max-width: 540px; }
+  .cta-band .actions {  display: flex; gap: 8px;  flex-wrap: wrap; }
+  .cta-band .btn {  background: var(--cyan); color: var(--ink);  border-color: var(--cyan); }
+  .cta-band .btn.outline {  background: transparent; color: #fff;  border-color: rgba(255,255,255,0.4); }
+  .cta-band .btn.outline:hover {  background: #fff; color: var(--blue); }
+</style>
+</head>
+<body>
+<nav class="nav">
+    <a href="index.html" class="nav-logo">
+          <img src="assets/logo.png" alt="GOC-UZ" />
+        </a>
+    <div class="nav-links">
+      <a href="index.html#about" class="nav-link">О компании</a>
+      <a href="solutions.html" class="nav-link active">Решения</a>
+      <a href="catalog.html" class="nav-link">Каталог</a>
+      <a href="news.html" class="nav-link">Новости</a>
+      <a href="gallery.html" class="nav-link">Галерея</a>
+      <a href="contacts.html" class="nav-link">Контакты</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-switch">
+        <button class="active">RU</button><span class="sep">/</span>
+        <button>UZ</button><span class="sep">/</span>
+        <button>EN</button>
+      </div>
+      <a class="btn btn-cyan-outline" href="#">Позвонить</a>
+      <a class="btn btn-cyan btn-arrow" href="contacts.html">Заявка</a>
+    </div>
+  </nav>
+<div class="stage-wrap"><div class="stage" id="stage">
+<div class="page" data-screen-label="01 Solutions">
+
+  <!-- NAV -->
+<div class="breadcrumb-row">
+    <div class="breadcrumb"><a href="index.html">Главная</a><span class="sep">/</span><span class="current">Готовые решения</span></div>
+  </div>
+
+  <!-- HERO -->
+  <section class="sol-hero">
+    <div>
+      <span class="chip">N°04 — Готовые решения</span>
+      <h1 class="sol-h1">Под ключ.
+<span class="muted-word">От ТЗ до приёмки.</span></h1>
+    </div>
+    <p class="sol-intro">Четыре направления, в которых GOC-UZ ведёт полный цикл — от проектирования и подбора SKU до монтажа, OTDR-приёмки и сервисного контракта. Команда из 38 инженеров, 6 бригад монтажа, гарантия 24 месяца.</p>
+    <div class="sol-hero-meta">
+      <div><div class="lbl">Запущено</div><div class="val">740 км</div><div class="sub">за 2025 · по 4 направлениям</div></div>
+      <div><div class="lbl">Текущие проекты</div><div class="val">12</div><div class="sub">в работе на 02.2026</div></div>
+      <div><div class="lbl">Среднее ТЗ</div><div class="val">10 дн.</div><div class="sub">от заявки до КП</div></div>
+      <div><div class="lbl">Бригады</div><div class="val">6</div><div class="sub">монтажных групп · РУз</div></div>
+      <div><div class="lbl">Гарантия</div><div class="val">24 мес.</div><div class="sub">с SLA реагирования 4 ч</div></div>
+    </div>
+  </section>
+
+  <!-- TILES -->
+  <section class="tiles">
+    <div class="tiles-head">
+      <div>
+        <div class="sec-num">N°04.01 — Направления</div>
+        <h2 class="sec-title">Четыре
+направления.</h2>
+      </div>
+      <p class="sec-lead">Каждое направление — отдельная команда инженеров, своя линейка SKU и отдельный регламент приёмки. Внутри направления возможна кастомизация под объект.</p>
+      <a class="btn btn-arrow" href="contacts.html">Запросить КП</a>
+    </div>
+    <div class="tiles-grid">
+      <a href="#" class="tile">
+        <div class="ttop"><span class="num">01 / 04</span><span class="badge">FTTx · Backbone</span></div>
+        <div class="timg"><img src="assets/aerial.png" alt=""></div>
+        <h3>Сети связи операторов</h3>
+        <p>Магистральные и распределительные ВОЛС для операторов фиксированной связи и мобильных сетей 4G/5G. Подвес, канализация, ввод в здание.</p>
+        <div class="tspecs">
+          <span><span class="v">2–432</span> волокон</span>
+          <span><span class="v">G.652.D</span></span>
+          <span><span class="v">740 км</span> сдано</span>
+        </div>
+        <div class="tcta"><span>Подробнее ↗</span><span>OM-024 · OM-118 · OM-309</span></div>
+      </a>
+      <a href="#" class="tile">
+        <div class="ttop"><span class="num">02 / 04</span><span class="badge">ЛЭП · OPGW</span></div>
+        <div class="timg"><img src="assets/industrial.png" alt=""></div>
+        <h3>Энергетика и ЛЭП</h3>
+        <p>Грозозащитные тросы OPGW и ADSS для линий 6–500 kV, подстанций и распределительных сетей энергетических компаний.</p>
+        <div class="tspecs">
+          <span><span class="v">24–144</span> волокон</span>
+          <span><span class="v">до 500 kV</span></span>
+          <span><span class="v">12</span> подстанций</span>
+        </div>
+        <div class="tcta"><span>Подробнее ↗</span><span>OM-412 · OM-309</span></div>
+      </a>
+      <a href="#" class="tile">
+        <div class="ttop"><span class="num">03 / 04</span><span class="badge">DC · Enterprise</span></div>
+        <div class="timg"><img src="assets/indoor.png" alt=""></div>
+        <h3>Дата-центры и кампусы</h3>
+        <p>Внутриобъектовая разводка MTP/MPO, OM4/OM5, LSZH-исполнение и распределительные коробки. Сертификация EN 50173.</p>
+        <div class="tspecs">
+          <span><span class="v">12–576</span> волокон</span>
+          <span><span class="v">OM3 / OM4 / OM5</span></span>
+          <span><span class="v">3 DC</span> сертиф.</span>
+        </div>
+        <div class="tcta"><span>Подробнее ↗</span><span>OM-055 · OM-077</span></div>
+      </a>
+      <a href="#" class="tile">
+        <div class="ttop"><span class="num">04 / 04</span><span class="badge">Industrial</span></div>
+        <div class="timg"><img src="assets/factory.png" alt=""></div>
+        <h3>Промышленность и ТЭК</h3>
+        <p>Промышленные сети для нефтегаза, ГМК и транспорта. Бронированные кабели, огнестойкие исполнения, защита от грызунов.</p>
+        <div class="tspecs">
+          <span><span class="v">2–96</span> волокон</span>
+          <span><span class="v">FIRE-R · ARMOR</span></span>
+          <span><span class="v">−40…+90 °C</span></span>
+        </div>
+        <div class="tcta"><span>Подробнее ↗</span><span>OM-041 · OM-118</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="approach">
+    <div class="tiles-head">
+      <div>
+        <div class="sec-num" style="color: rgba(255,255,255,0.6)">N°04.02 — Процесс</div>
+        <h2 class="sec-title" style="color:#fff">Четыре шага
+от ТЗ до акта.</h2>
+      </div>
+      <p class="sec-lead" style="color: rgba(255,255,255,0.65)">Регламент проекта одинаков для всех направлений. У вас — единый менеджер, единая отчётность, единый паспорт качества.</p>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.1px;color:rgba(255,255,255,0.5);text-align:right">
+        Средний срок<br><span style="color:var(--cyan);font-size:13px">10–14 дней</span>
+      </div>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="snum">01</div>
+        <h4>Бриф и КП</h4>
+        <p>Запрос с объектом, длинами, средой прокладки. Подбираем SKU, формируем КП с ценами и сроками.</p>
+        <div class="tlbl">1–2 дня</div>
+      </div>
+      <div class="step">
+        <div class="snum">02</div>
+        <h4>Проект и согласование</h4>
+        <p>Подготовка рабочих чертежей, спецификация, согласование стандартов с заказчиком и контролирующими органами.</p>
+        <div class="tlbl">3–5 дней</div>
+      </div>
+      <div class="step">
+        <div class="snum">03</div>
+        <h4>Производство и логистика</h4>
+        <p>Заказ в производство на Factory N°1, OTDR-паспорт каждой катушки, доставка до объекта в РУз и СНГ.</p>
+        <div class="tlbl">10–14 дней</div>
+      </div>
+      <div class="step">
+        <div class="snum">04</div>
+        <h4>Монтаж и приёмка</h4>
+        <p>Монтаж силами 6 бригад, рефлектометрия 1310 / 1550 нм, паспорт объекта, акт скрытых работ, ввод в эксплуатацию.</p>
+        <div class="tlbl">по графику</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section class="cases">
+    <div class="tiles-head">
+      <div>
+        <div class="sec-num">N°04.03 — Кейсы</div>
+        <h2 class="sec-title">Реализованные
+проекты.</h2>
+      </div>
+      <p class="sec-lead">Фрагмент портфеля 2022–2025. Полный реестр предоставляем по запросу и под NDA.</p>
+      <a class="btn" href="#">Все кейсы (47) ↗</a>
+    </div>
+    <div class="case-list">
+      <a class="case" href="#">
+        <div class="year">2025 · Q4</div>
+        <div class="title-col"><h4>Магистраль Ташкент — Самарканд</h4><div class="meta">Подвес ADSS · 4 этапа · ОТДР-приёмка</div></div>
+        <div class="client"><span class="lbl">Заказчик</span>Uzbektelecom</div>
+        <div class="vol">316<span class="u">км</span></div>
+        <div class="arrow">Подробнее ↗</div>
+      </a>
+      <a class="case" href="#">
+        <div class="year">2025 · Q3</div>
+        <div class="title-col"><h4>OPGW для линии 220 kV</h4><div class="meta">Опоры ВЛ · грозозащита · 48 волокон</div></div>
+        <div class="client"><span class="lbl">Заказчик</span>Узбекэнерго</div>
+        <div class="vol">142<span class="u">км</span></div>
+        <div class="arrow">Подробнее ↗</div>
+      </a>
+      <a class="case" href="#">
+        <div class="year">2025 · Q2</div>
+        <div class="title-col"><h4>Дата-центр Tier III · Чирчик</h4><div class="meta">MTP/MPO · OM4 · 8 машинных залов</div></div>
+        <div class="client"><span class="lbl">Заказчик</span>Beeline UZ</div>
+        <div class="vol">38<span class="u">км</span></div>
+        <div class="arrow">Подробнее ↗</div>
+      </a>
+      <a class="case" href="#">
+        <div class="year">2024 · Q4</div>
+        <div class="title-col"<h4>FTTH Намангана</h4><div class="meta">Last mile · drop · 18 000 абонентов</div></div>
+        <div class="client"><span class="lbl">Заказчик</span>UCell</div>
+        <div class="vol">274<span class="u">км</span></div>
+        <div class="arrow">Подробнее ↗</div>
+      </a>
+      <a class="case" href="#">
+        <div class="year">2024 · Q2</div>
+        <div class="title-col"><h4>ВОЛС месторождения «Кокдумалак»</h4><div class="meta">FIRE-R · ARMOR · −40…+90 °C</div></div>
+        <div class="client"><span class="lbl">Заказчик</span>Узбекнефтегаз</div>
+        <div class="vol">86<span class="u">км</span></div>
+        <div class="arrow">Подробнее ↗</div>
+      </a>
+      <a class="case" href="#">
+        <div class="year">2023 · Q4</div>
+        <div class="title-col"><h4>Метро Ташкент · Сергелийская линия</h4><div class="meta">Тоннельный кабель · LSZH · FIRE-R</div></div>
+        <div class="client"><span class="lbl">Заказчик</span>Тошшахартрансхизмат</div>
+        <div class="vol">21<span class="u">км</span></div>
+        <div class="arrow">Подробнее ↗</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="compare">
+    <div class="tiles-head">
+      <div>
+        <div class="sec-num">N°04.04 — Сравнение</div>
+        <h2 class="sec-title">Что входит
+в решение.</h2>
+      </div>
+      <p class="sec-lead">Три уровня вовлечения. Можем поставить только кабель — а можем вести проект от ТЗ до 5 лет сервиса.</p>
+      <div></div>
+    </div>
+    <div class="compare-table">
+      <div class="ct-cell"></div>
+      <div class="ct-cell ct-h"><div class="name">Supply</div><div class="tag">ТОЛЬКО ПОСТАВКА</div></div>
+      <div class="ct-cell ct-h"><div class="name">Standard</div><div class="tag">ПОСТАВКА + МОНТАЖ</div></div>
+      <div class="ct-cell ct-h" style="background: var(--blue)"><div class="name">Turnkey ↗</div><div class="tag" style="color:var(--cyan)">ПОД КЛЮЧ · ★ ПОПУЛЯРНОЕ</div></div>
+      <div class="ct-cell ct-h"><div class="name">Service</div><div class="tag">+ СЕРВИС 5 ЛЕТ</div></div>
+
+      <div class="ct-cell ct-row-h">Подбор SKU</div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+
+      <div class="ct-cell ct-row-h">Кабель с OTDR-паспортом</div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+
+      <div class="ct-cell ct-row-h">Доставка до объекта</div>
+      <div class="ct-cell ct-v" style="color:var(--muted)">опция</div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+
+      <div class="ct-cell ct-row-h">Проектирование</div>
+      <div class="ct-cell ct-v" style="color:var(--muted)">—</div>
+      <div class="ct-cell ct-v" style="color:var(--muted)">—</div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+
+      <div class="ct-cell ct-row-h">Монтаж бригадой GOC-UZ</div>
+      <div class="ct-cell ct-v" style="color:var(--muted)">—</div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+
+      <div class="ct-cell ct-row-h">Сдача с актом и паспортом</div>
+      <div class="ct-cell ct-v" style="color:var(--muted)">—</div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+      <div class="ct-cell ct-v"><span class="check">✓</span></div>
+
+      <div class="ct-cell ct-row-h">Гарантия</div>
+      <div class="ct-cell ct-v">24 мес.</div>
+      <div class="ct-cell ct-v">24 мес.</div>
+      <div class="ct-cell ct-v">36 мес.</div>
+      <div class="ct-cell ct-v">60 мес.</div>
+
+      <div class="ct-cell ct-row-h">SLA реагирования</div>
+      <div class="ct-cell ct-v" style="color:var(--muted)">—</div>
+      <div class="ct-cell ct-v">24 ч</div>
+      <div class="ct-cell ct-v">8 ч</div>
+      <div class="ct-cell ct-v">4 ч · 24/7</div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div>
+      <h2>Опишите задачу — мы соберём решение за 1 день.</h2>
+      <p>Закреплённый менеджер. Подбор SKU, расчёт сроков, опционально визит на объект для замеров. Без обязательств.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-arrow" href="contacts.html">Получить КП</a>
+      <a class="btn outline" href="catalog.html">К каталогу</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span class="footer-c">© 2019–2026 GOC-UZ · Joint Venture MSGOC × Uzbektelecom</span>
+    <div class="footer-links">
+      <a href="#">Политика</a><a href="#">Условия</a><a href="#">Сертификаты</a><a href="#">Designed by Webline</a>
+    </div>
+  </footer>
+
+</div>
+</div></div>
+<script src="scale.js"></script>
+</body>
+</html>

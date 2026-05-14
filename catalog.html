@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<title>Каталог · GOC-UZ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@400;500;600;700;800;900&family=Manrope:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* ---------- CATALOG HEAD ---------- */
+  .cat-head-wrap {  padding: 80px 120px 32px;
+  background: var(--offwhite);
+  }
+  .cat-breadcrumb {  display: flex; gap: 14px;  align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.88px;
+  color: var(--muted);
+  margin-bottom: 32px;
+  }
+  .cat-breadcrumb a {  color: var(--muted); text-decoration: none; }
+  .cat-breadcrumb a:hover {  color: var(--ink); }
+  .cat-breadcrumb .sep {  color: var(--cyan); }
+  .cat-breadcrumb .current {  color: var(--ink); }
+
+  .cat-title-row {  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+  }
+  .cat-h1 {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 80px;
+  line-height: 88px;
+  letter-spacing: -2px;
+  color: var(--ink);
+  margin: 16px 0 0;
+  white-space: pre-line;
+  }
+  .cat-h1 .muted-word {  color: var(--muted); }
+  .cat-intro {  font-size: 16px;
+  line-height: 28px;
+  color: var(--ink-2);
+  max-width: 540px;
+  }
+  .cat-meta-row {  margin-top: 48px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  }
+  .cat-meta {  padding: 0 24px;
+  border-left: 1px solid var(--border);
+  }
+  .cat-meta:first-child {  border-left: none; padding-left: 0; }
+  .cat-meta .lbl {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  }
+  .cat-meta .val {  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.6px;
+  color: var(--ink);
+  }
+  .cat-meta .sub {  margin-top: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  }
+
+  /* ---------- SEARCH ---------- */
+  .search-block {  padding: 32px 120px 0;
+  background: var(--offwhite);
+  }
+  .search-bar {  display: flex; align-items: center;  height: 72px;
+  border: 1px solid var(--ink);
+  background: #fff;
+  }
+  .search-bar .icon {  width: 72px; height: 72px;  display: flex; align-items: center;  justify-content: center;
+  border-right: 1px solid var(--border);
+  }
+  .search-bar input {  flex: 1;
+  border: none;
+  outline: none;
+  height: 100%;
+  padding: 0 24px;
+  font-family: "Liberation Sans", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+  background: transparent;
+  }
+  .search-bar input::placeholder {  color: var(--muted); font-weight: 500; }
+  .search-bar .search-hint {  padding: 0 24px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  color: var(--muted);
+  border-left: 1px solid var(--border);
+  align-self: stretch;
+  display: flex; align-items: center;
+  }
+  .search-bar .search-cta {  align-self: stretch;
+  background: var(--cyan);
+  border: none;
+  padding: 0 32px;
+  font-family: "Liberation Sans", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.52px;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex; align-items: center;  gap: 8px;
+  }
+  .search-bar .search-cta::after {  content: "";
+  width: 8px; height: 8px;  border-top: 1.5px solid var(--ink);
+  border-right: 1.5px solid var(--ink);
+  transform: rotate(45deg);
+  }
+
+  .search-suggestions {  display: flex; gap: 8px;  flex-wrap: wrap;
+  margin-top: 16px;
+  align-items: center;
+  }
+  .search-suggestions .label {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 1.1px;
+  margin-right: 8px;
+  }
+  .pill {  display: inline-flex; align-items: center;  gap: 4px;
+  height: 28px; padding: 0 14px;  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink-2);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  }
+  .pill:hover {  border-color: var(--ink); }
+  .pill.active {  background: var(--ink); color: #fff;  border-color: var(--ink); }
+
+  /* ---------- BODY: FILTERS + GRID ---------- */
+  .cat-body {  padding: 64px 120px 0;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 48px;
+  }
+
+  .filters {  position: sticky; top: 81px;  align-self: start;
+  border-top: 1px solid var(--cyan);
+  }
+  .filter-block {  border-bottom: 1px solid var(--border);
+  padding: 24px 0;
+  }
+  .filter-head {  display: flex; align-items: center;  justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  color: var(--muted);
+  cursor: pointer;
+  margin-bottom: 16px;
+  }
+  .filter-head .name {  color: var(--ink); font-weight: 500; }
+  .filter-head .count {  color: var(--muted); }
+  .filter-list {  display: flex; flex-direction: column;  gap: 8px;
+  }
+  .filter-opt {  display: flex; align-items: center;  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-2);
+  cursor: pointer;
+  }
+  .filter-opt .box {  width: 14px; height: 14px;  border: 1px solid var(--muted);
+  background: #fff;
+  flex: none;
+  display: flex; align-items: center;  justify-content: center;
+  }
+  .filter-opt input {  display: none; }
+  .filter-opt input:checked + .box {  background: var(--cyan);
+  border-color: var(--cyan);
+  }
+  .filter-opt input:checked + .box::after {  content: "";
+  width: 7px; height: 4px;  border-left: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  transform: rotate(-45deg) translate(1px,-1px);
+  }
+  .filter-opt .num {  margin-left: auto;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  }
+  .filter-opt:hover {  color: var(--ink); }
+
+  .range {  display: flex; align-items: center;  gap: 8px;
+  }
+  .range input {  flex: 1;
+  height: 32px;
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 0 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink);
+  outline: none;
+  }
+  .range input:focus {  border-color: var(--ink); }
+  .range .dash {  color: var(--muted); }
+
+  .filter-actions {  margin-top: 24px;
+  display: flex; gap: 8px;
+  }
+  .filter-actions button {  flex: 1;
+  height: 40px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  cursor: pointer;
+  font-family: "Liberation Sans", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  color: var(--ink);
+  }
+  .filter-actions button.primary {  background: var(--cyan);
+  border-color: var(--cyan);
+  }
+
+  /* ---------- RESULTS ---------- */
+  .results-top {  display: flex; align-items: center;  gap: 24px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  }
+  .results-count {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: var(--ink);
+  }
+  .results-count .n {  font-weight: 500; }
+  .results-count .of {  color: var(--muted); }
+  .active-filters {  display: flex; gap: 8px;
+  }
+  .filter-chip {  display: inline-flex; align-items: center;  gap: 8px;
+  height: 28px; padding: 0 6px 0 12px;  border: 1px solid var(--cyan);
+  background: rgba(0,214,214,0.08);
+  border-radius: 100px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink);
+  letter-spacing: 0.4px;
+  }
+  .filter-chip .x {  width: 18px; height: 18px;  border-radius: 100px;
+  background: var(--cyan);
+  display: flex; align-items: center;  justify-content: center;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  }
+  .results-controls {  margin-left: auto; display: flex;  gap: 8px; align-items: center; }
+  .sort-select {  height: 36px;
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 0 16px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink);
+  outline: none;
+  }
+  .view-toggle {  display: flex;
+  border: 1px solid var(--border);
+  background: #fff;
+  }
+  .view-toggle button {  width: 36px; height: 36px;  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--muted);
+  display: flex; align-items: center;  justify-content: center;
+  }
+  .view-toggle button.active {  background: var(--ink); color: #fff; }
+  .view-toggle button + button {  border-left: 1px solid var(--border); }
+
+  /* ---------- CARDS GRID ---------- */
+  .cat-grid {  background: var(--cyan);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0px;
+  border: 1px solid var(--cyan);
+  }
+  .cat-card {  background: #fff;
+  display: flex; flex-direction: column;  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .15s;
+  position: relative;
+  }
+  .cat-card .img {  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--beige);
+  overflow: hidden;
+  }
+  .cat-card .img img {  position: absolute; inset: 0;  width: 100%; height: 100%;  object-fit: cover;
+  transition: transform .3s;
+  }
+  .cat-card:hover .img img {  transform: scale(1.04); }
+  .cat-card .sku {  position: absolute;
+  top: 16px; left: 16px;  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  }
+  .cat-card .badges {  position: absolute;
+  top: 16px; right: 16px;  display: flex; gap: 6px;
+  }
+  .cat-card .badge {  height: 22px; padding: 0 8px;  background: var(--ink);
+  color: #fff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  display: flex; align-items: center;
+  }
+  .cat-card .badge.new {  background: var(--cyan); color: var(--ink); }
+  .cat-card .info {  padding: 24px 24px 0; }
+  .cat-card h4 {  margin: 0 0 4px;
+  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: -0.3px;
+  color: var(--ink);
+  }
+  .cat-card .sub {  font-size: 12px;
+  line-height: 20px;
+  color: var(--muted);
+  }
+  .cat-card .specs {  padding: 16px 24px 0;
+  display: flex; gap: 24px;  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  }
+  .cat-card .specs .num {  color: var(--ink); font-weight: 500; }
+  .cat-card .more {  margin: 16px 24px 24px;
+  height: 44px;
+  border: 1px solid var(--cyan);
+  display: flex; align-items: center;  justify-content: space-between;
+  padding: 0 16px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.88px;
+  color: var(--cyan-soft);
+  }
+  .cat-card:hover .more {  background: var(--cyan); color: var(--ink); }
+  .cat-card .more .price {  color: var(--ink);
+  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: -0.2px;
+  }
+
+  /* ---------- PAGINATION ---------- */
+  .pagination {  margin-top: 48px;
+  display: flex; align-items: center;  justify-content: space-between;
+  padding-bottom: 96px;
+  }
+  .page-info {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  }
+  .page-nums {  display: flex; gap: 4px;
+  }
+  .page-nums button {  width: 40px; height: 40px;  border: 1px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink);
+  }
+  .page-nums button.active {  background: var(--ink); color: #fff;  border-color: var(--ink);
+  }
+  .page-nums button:hover:not(.active) {  border-color: var(--ink); }
+</style>
+</head>
+<body>
+<nav class="nav">
+    <a href="index.html" class="nav-logo">
+          <img src="assets/logo.png" alt="GOC-UZ" />
+        </a>
+    <div class="nav-links">
+      <a href="index.html#about" class="nav-link">О компании</a>
+      <a href="index.html#solutions" class="nav-link">Решения</a>
+      <a href="catalog.html" class="nav-link active">Каталог</a>
+      <a href="#" class="nav-link">Новости</a>
+      <a href="#" class="nav-link">Галерея</a>
+      <a href="index.html#contact" class="nav-link">Контакты</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-switch">
+        <button class="active">RU</button><span class="sep">/</span>
+        <button>UZ</button><span class="sep">/</span>
+        <button>EN</button>
+      </div>
+      <a class="btn btn-cyan-outline" href="#">Позвонить</a>
+      <a class="btn btn-cyan btn-arrow" href="index.html#contact">Заявка</a>
+    </div>
+  </nav>
+<div class="stage-wrap">
+<div class="stage" id="stage">
+<div class="page" data-screen-label="01 Catalog">
+
+  <!-- NAV -->
+<!-- HEAD -->
+  <section class="cat-head-wrap">
+    <div class="cat-breadcrumb">
+      <a href="index.html">Главная</a>
+      <span class="sep">/</span>
+      <span class="current">Каталог продукции</span>
+    </div>
+    <div class="cat-title-row">
+      <div>
+        <span class="chip">N°06 — Каталог</span>
+        <h1 class="cat-h1">Каталог
+<span class="muted-word">продукции.</span></h1>
+      </div>
+      <p class="cat-intro">128 SKU оптического кабеля для телекома, энергетики, дата‑центров и промышленности. Артикулы под заказ — производство за 10–14 дней.</p>
+    </div>
+    <div class="cat-meta-row">
+      <div class="cat-meta">
+        <div class="lbl">Total SKU</div>
+        <div class="val">128</div>
+        <div class="sub">артикулов в наличии</div>
+      </div>
+      <div class="cat-meta">
+        <div class="lbl">Categories</div>
+        <div class="val">12</div>
+        <div class="sub">категорий продукции</div>
+      </div>
+      <div class="cat-meta">
+        <div class="lbl">Lead time</div>
+        <div class="val">10–14</div>
+        <div class="sub">дней под заказ</div>
+      </div>
+      <div class="cat-meta">
+        <div class="lbl">In stock</div>
+        <div class="val">87</div>
+        <div class="sub">артикулов на складе</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="search-block">
+    <div class="search-bar">
+      <div class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+        </svg>
+      </div>
+      <input type="text" placeholder="Найти кабель — SKU, модель, область применения, стандарт..." />
+      <span class="search-hint">⌘ K</span>
+      <button class="search-cta">Найти</button>
+    </div>
+    <div class="search-suggestions">
+      <span class="label">Популярное:</span>
+      <span class="pill active">FTTH</span>
+      <span class="pill">ADSS</span>
+      <span class="pill">Drop cable</span>
+      <span class="pill">OM-024</span>
+      <span class="pill">144 волокон</span>
+      <span class="pill">Armored</span>
+      <span class="pill">LSZH</span>
+      <span class="pill">Подвес</span>
+    </div>
+  </section>
+
+  <!-- BODY -->
+  <section class="cat-body">
+
+    <!-- FILTERS -->
+    <aside class="filters">
+      <div class="filter-block">
+        <div class="filter-head"><span class="name">Категория</span><span class="count">5</span></div>
+        <div class="filter-list">
+          <label class="filter-opt"><input type="checkbox" checked><span class="box"></span>Магистральные сети<span class="num">36</span></label>
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>FTTH / Last mile<span class="num">21</span></label>
+          <label class="filter-opt"><input type="checkbox" checked><span class="box"></span>Самонесущие (ADSS)<span class="num">18</span></label>
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>Внутренние сети<span class="num">24</span></label>
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>Специальные<span class="num">11</span></label>
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <div class="filter-head"><span class="name">Прокладка</span><span class="count">4</span></div>
+        <div class="filter-list">
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>Подвес<span class="num">42</span></label>
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>Канализация<span class="num">38</span></label>
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>Грунт<span class="num">17</span></label>
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>В здании / LSZH<span class="num">24</span></label>
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <div class="filter-head"><span class="name">Кол-во волокон</span><span class="count">6</span></div>
+        <div class="filter-list">
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>1 – 12<span class="num">31</span></label>
+          <label class="filter-opt"><input type="checkbox" checked><span class="box"></span>24 – 48<span class="num">28</span></label>
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>72 – 144<span class="num">42</span></label>
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>192 – 288<span class="num">18</span></label>
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>432 +<span class="num">9</span></label>
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <div class="filter-head"><span class="name">Тип волокна</span><span class="count">3</span></div>
+        <div class="filter-list">
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>SM G.652.D<span class="num">76</span></label>
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>SM G.657.A2<span class="num">28</span></label>
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>MM OM3 / OM4<span class="num">24</span></label>
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <div class="filter-head"><span class="name">Стандарт</span><span class="count">3</span></div>
+        <div class="filter-list">
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>ISO 9001<span class="num">128</span></label>
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>IEC 60794<span class="num">128</span></label>
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>ГОСТ Р<span class="num">98</span></label>
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <div class="filter-head"><span class="name">Цена, $/км</span></div>
+        <div class="range">
+          <input type="text" value="120">
+          <span class="dash">—</span>
+          <input type="text" value="4 800">
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <div class="filter-head"><span class="name">Наличие</span></div>
+        <div class="filter-list">
+          <label class="filter-opt"><input type="checkbox" checked><span class="box"></span>На складе<span class="num">87</span></label>
+          <label class="filter-opt"><input type="checkbox"><span class="box"></span>Под заказ<span class="num">41</span></label>
+        </div>
+      </div>
+
+      <div class="filter-actions">
+        <button class="primary">Применить</button>
+        <button>Сбросить</button>
+      </div>
+    </aside>
+
+    <!-- RESULTS -->
+    <div>
+      <div class="results-top">
+        <div class="results-count"><span class="n">54</span> <span class="of">из 128 артикулов</span></div>
+        <div class="active-filters">
+          <span class="filter-chip">Магистральные<span class="x">×</span></span>
+          <span class="filter-chip">ADSS<span class="x">×</span></span>
+          <span class="filter-chip">24 – 48 волокон<span class="x">×</span></span>
+          <span class="filter-chip">На складе<span class="x">×</span></span>
+        </div>
+        <div class="results-controls">
+          <select class="sort-select">
+            <option>По релевантности</option>
+            <option>Сначала новые</option>
+            <option>По цене ↑</option>
+            <option>По цене ↓</option>
+            <option>По кол-ву волокон</option>
+          </select>
+          <div class="view-toggle">
+            <button class="active" title="Сетка">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </button>
+            <button title="Список">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="3"/><rect x="3" y="10.5" width="18" height="3"/><rect x="3" y="17" width="18" height="3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-grid">
+        <!-- Cards -->
+        <a href="product.html" class="cat-card">
+          <div class="img">
+            <img src="assets/aerial.png" alt="">
+            <span class="sku">SKU · OM-024</span>
+            <div class="badges"><span class="badge new">NEW</span></div>
+          </div>
+          <div class="info">
+            <h4>Aerial Cable ADSS</h4>
+            <div class="sub">2–144 волокон · Self-supporting · Span до 200 m</div>
+          </div>
+          <div class="specs">
+            <span><span class="num">G.652.D</span> · волокно</span>
+            <span><span class="num">12.4 мм</span> · ⌀</span>
+          </div>
+          <div class="more"><span>Подробнее ↗</span><span class="price">от $ 480 / км</span></div>
+        </a>
+
+        <a href="product.html" class="cat-card">
+          <div class="img">
+            <img src="assets/drop.png" alt="">
+            <span class="sku">SKU · OM-033</span>
+            <div class="badges"><span class="badge">CORD</span></div>
+          </div>
+          <div class="info">
+            <h4>ADSS Aramid</h4>
+            <div class="sub">Flat · 1–12 волокон · FTTH · LSZH</div>
+          </div>
+          <div class="specs">
+            <span><span class="num">G.657.A2</span> · волокно</span>
+            <span><span class="num">5.0 × 2.0</span> мм</span>
+          </div>
+          <div class="more"><span>Подробнее ↗</span><span class="price">от $ 120 / км</span></div>
+        </a>
+
+        <a href="product.html" class="cat-card">
+          <div class="img">
+            <img src="assets/aerial.png" alt="">
+            <span class="sku">SKU · OM-206</span>
+          </div>
+          <div class="info">
+            <h4>Drop cable Universal</h4>
+            <div class="sub">Double-jacketed · 48–432 волокон</div>
+          </div>
+          <div class="specs">
+            <span><span class="num">G.652.D</span></span>
+            <span><span class="num">18.0 мм</span> · ⌀</span>
+          </div>
+          <div class="more"><span>Подробнее ↗</span><span class="price">от $ 1 240 / км</span></div>
+        </a>
+
+        <a href="product.html" class="cat-card">
+          <div class="img">
+            <img src="assets/industrial.png" alt="">
+            <span class="sku">SKU · OM-041</span>
+            <div class="badges"><span class="badge">FIRE-R</span></div>
+          </div>
+          <div class="info">
+            <h4>Многомодульный грунтовый</h4>
+            <div class="sub">Огнестойкий · 2–24 волокон · Armored</div>
+          </div>
+          <div class="specs">
+            <span><span class="num">G.652.D</span></span>
+            <span><span class="num">15.8 мм</span> · ⌀</span>
+          </div>
+          <div class="more"><span>Подробнее ↗</span><span class="price">от $ 740 / км</span></div>
+        </a>
+
+        <a href="product.html" class="cat-card">
+          <div class="img">
+            <img src="assets/drop.png" alt="">
+            <span class="sku">SKU · OM-309</span>
+            <div class="badges"><span class="badge new">NEW</span></div>
+          </div>
+          <div class="info">
+            <h4>ADSS Long-span</h4>
+            <div class="sub">Diel. · Span до 1200 m · 24–144 волокон</div>
+          </div>
+          <div class="specs">
+            <span><span class="num">G.652.D</span></span>
+            <span><span class="num">15.2 мм</span> · ⌀</span>
+          </div>
+          <div class="more"><span>Подробнее ↗</span><span class="price">от $ 980 / км</span></div>
+        </a>
+
+        <a href="product.html" class="cat-card">
+          <div class="img">
+            <img src="assets/indoor.png" alt="">
+            <span class="sku">SKU · OM-055</span>
+          </div>
+          <div class="info">
+            <h4>Indoor Riser</h4>
+            <div class="sub">Универсальный · 4–96 волокон · LSZH</div>
+          </div>
+          <div class="specs">
+            <span><span class="num">G.657.A2</span></span>
+            <span><span class="num">8.4 мм</span> · ⌀</span>
+          </div>
+          <div class="more"><span>Подробнее ↗</span><span class="price">от $ 380 / км</span></div>
+        </a>
+
+        <a href="product.html" class="cat-card">
+          <div class="img">
+            <img src="assets/aerial.png" alt="">
+            <span class="sku">SKU · OM-412</span>
+          </div>
+          <div class="info">
+            <h4>Воздушный многомодульный OPGW</h4>
+            <div class="sub">Грозозащитный трос · 24–96 волокон</div>
+          </div>
+          <div class="specs">
+            <span><span class="num">G.652.D</span></span>
+            <span><span class="num">14.5 мм</span> · ⌀</span>
+          </div>
+          <div class="more"><span>Подробнее ↗</span><span class="price">от $ 1 880 / км</span></div>
+        </a>
+
+        <a href="product.html" class="cat-card">
+          <div class="img">
+            <img src="assets/indoor.png" alt="">
+            <span class="sku">SKU · OM-118</span>
+            <div class="badges"><span class="badge">ARMOR</span></div>
+          </div>
+          <div class="info">
+            <h4>Underground Armored</h4>
+            <div class="sub">Armored · до 288 волокон · Канализация</div>
+          </div>
+          <div class="specs">
+            <span><span class="num">G.652.D</span></span>
+            <span><span class="num">22.0 мм</span> · ⌀</span>
+          </div>
+          <div class="more"><span>Подробнее ↗</span><span class="price">от $ 2 100 / км</span></div>
+        </a>
+
+        <a href="product.html" class="cat-card">
+          <div class="img">
+            <img src="assets/drop.png" alt="">
+            <span class="sku">SKU · OM-077</span>
+          </div>
+          <div class="info">
+            <h4>FTTH Drop</h4>
+            <div class="sub">Flat · 1–4 волокон · Self-support steel</div>
+          </div>
+          <div class="specs">
+            <span><span class="num">G.657.A2</span></span>
+            <span><span class="num">5.0 × 3.0</span> мм</span>
+          </div>
+          <div class="more"><span>Подробнее ↗</span><span class="price">от $ 145 / км</span></div>
+        </a>
+      </div>
+
+      <div class="pagination">
+        <div class="page-info">Стр. 1 из 6 · показано 9 из 54</div>
+        <div class="page-nums">
+          <button>‹</button>
+          <button class="active">1</button>
+          <button>2</button>
+          <button>3</button>
+          <button>4</button>
+          <button>5</button>
+          <button>6</button>
+          <button>›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span class="footer-c">© 2019–2026 GOC-UZ · Joint Venture MSGOC × Uzbektelecom</span>
+    <div class="footer-links">
+      <a href="#">Политика</a>
+      <a href="#">Условия</a>
+      <a href="#">Сертификаты</a>
+      <a href="#">Designed by Webline</a>
+    </div>
+  </footer>
+
+</div>
+</div>
+</div>
+<script src="scale.js"></script>
+</body>
+</html>

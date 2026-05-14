@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<title>Контакты · GOC-UZ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@400;500;600;700;800;900&family=Manrope:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .breadcrumb-row {  padding: 32px 120px 0; background: var(--offwhite); }
+  .breadcrumb {  display: flex; gap: 14px;  align-items: center; font-family: "JetBrains Mono", monospace;  font-size: 12px; letter-spacing: 0.88px;  color: var(--muted); }
+  .breadcrumb a {  color: var(--muted); text-decoration: none; }
+  .breadcrumb .sep {  color: var(--cyan); }
+  .breadcrumb .current {  color: var(--ink); }
+
+  .chero {  padding: 48px 120px 80px;
+  background: var(--offwhite);
+  display: grid; grid-template-columns: 1.1fr 1fr;  gap: 80px; align-items: end;
+  }
+  .chero h1 {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700; font-size: 112px;  line-height: 1;
+  letter-spacing: -2.2px; color: var(--ink);  margin: 16px 0 0; white-space: pre-line;
+  }
+  .chero h1 .m {  color: var(--muted); }
+  .chero p {  font-size: 16px; line-height: 26px;  color: var(--ink-2); margin: 0;  max-width: 520px; }
+
+  /* QUICK CONTACTS BAND */
+  .qc-band {  padding: 0 120px;
+  background: var(--offwhite);
+  }
+  .qc-grid {  background: var(--cyan); border: 1px solid var(--cyan);  display: grid; grid-template-columns: repeat(4, 1fr);  gap: 0px;
+  }
+  .qc {  background: #fff; padding: 32px;  min-height: 200px;
+  display: flex; flex-direction: column;  gap: 8px;
+  cursor: pointer; text-decoration: none;  color: inherit;
+  }
+  .qc .lbl {  font-family: "JetBrains Mono", monospace; font-size: 11px;  letter-spacing: 1.1px; color: var(--cyan);  display: flex; align-items: center;  gap: 8px;
+  }
+  .qc h3 {  margin: 0;
+  font-family: "Archivo", sans-serif; font-weight: 800;  font-size: 24px; line-height: 32px;  letter-spacing: -0.5px; color: var(--ink);
+  }
+  .qc .sub {  font-size: 12px; line-height: 19px;  color: var(--muted); }
+  .qc .meta {  margin-top: auto;
+  font-family: "JetBrains Mono", monospace; font-size: 11px;  letter-spacing: 0.88px; color: var(--muted);  display: flex; justify-content: space-between;
+  }
+
+  /* MAIN BODY */
+  .body-section {  padding: 96px 120px;
+  background: var(--offwhite);
+  display: grid; grid-template-columns: 1.1fr 1fr;  gap: 80px;
+  }
+
+  /* FORM */
+  .form-card {  background: var(--ink); color: #fff;  padding: 48px;
+  }
+  .form-card .sn {  font-family: "JetBrains Mono", monospace; font-size: 11px;  letter-spacing: 1.32px; color: var(--cyan);
+  }
+  .form-card h2 {  margin: 16px 0 8px;
+  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700; font-size: 48px;  line-height: 48px;
+  letter-spacing: -0.96px; color: #fff;
+  }
+  .form-card .intro {  color: rgba(255,255,255,0.65); font-size: 15px;  line-height: 24px; margin: 0 0 36px; }
+
+  .type-pick {  display: grid; grid-template-columns: repeat(3, 1fr);  gap: 8px;
+  margin-bottom: 24px;
+  }
+  .type-pick button {  background: transparent; border: 1px solid rgba(255,255,255,0.2);  color: rgba(255,255,255,0.6); cursor: pointer;  padding: 16px 8px;
+  font-family: "Liberation Sans", sans-serif; font-weight: 700;  font-size: 12px;
+  letter-spacing: 0.4px;
+  display: flex; flex-direction: column;  align-items: start; gap: 6px;  text-align: left;
+  }
+  .type-pick button.active {  background: var(--cyan); color: var(--ink);  border-color: var(--cyan);
+  }
+  .type-pick button .sub {  font-family: "JetBrains Mono", monospace; font-size: 10px;  letter-spacing: 0.5px; font-weight: 400;  color: inherit; opacity: 0.7;
+  }
+
+  .field {  display: flex; flex-direction: column;  gap: 8px; margin-bottom: 20px;
+  }
+  .field label {  font-family: "JetBrains Mono", monospace; font-size: 11px;  letter-spacing: 1.1px; color: rgba(255,255,255,0.6);
+  }
+  .field label .req {  color: var(--cyan); }
+  .field input, .field textarea, .field select {  background: transparent;
+  border: none; border-bottom: 1px solid rgba(255,255,255,0.25);  color: #fff; outline: none;  padding: 8px 0;
+  font-family: "Liberation Sans", "Inter", sans-serif;
+  font-weight: 500; font-size: 17px;
+  }
+  .field input::placeholder, .field textarea::placeholder {  color: rgba(255,255,255,0.3); }
+  .field input:focus, .field textarea:focus, .field select:focus {  border-bottom-color: var(--cyan); }
+  .field-row {  display: grid; grid-template-columns: 1fr 1fr;  gap: 24px; }
+
+  .form-submit {  margin-top: 16px;
+  display: flex; align-items: center;  gap: 24px;
+  }
+  .form-submit .btn {  background: var(--cyan); color: var(--ink);  border-color: var(--cyan);
+  }
+  .form-submit .priv {  font-family: "JetBrains Mono", monospace; font-size: 11px;  color: rgba(255,255,255,0.5); letter-spacing: 0.5px;  line-height: 1.6;
+  }
+  .form-submit .priv a {  color: var(--cyan); text-decoration: none; }
+
+  .reply-time {  margin-top: 32px; padding-top: 24px;  border-top: 1px solid rgba(255,255,255,0.15);
+  display: flex; gap: 12px;  align-items: center;
+  font-family: "JetBrains Mono", monospace; font-size: 11px;  color: rgba(255,255,255,0.6); letter-spacing: 0.5px;
+  }
+  .reply-time .dot {  width: 8px; height: 8px;  border-radius: 100px;
+  background: var(--cyan);
+  box-shadow: 0 0 0 4px rgba(0,214,214,0.2);
+  }
+
+  /* RIGHT INFO */
+  .info-col h3 {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700; font-size: 24px;  letter-spacing: -0.4px;
+  color: var(--ink); margin: 0 0 20px;
+  }
+  .dept-list {  display: flex; flex-direction: column;  border-top: 1px solid var(--border);
+  }
+  .dept {  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  display: grid; grid-template-columns: 1fr 220px 140px;  gap: 24px; align-items: center;
+  }
+  .dept .name {  font-family: "Liberation Sans", "Inter", sans-serif;
+  font-weight: 700; font-size: 16px;  color: var(--ink);
+  }
+  .dept .desc {  font-size: 12px; color: var(--muted);  margin-top: 0px;
+  }
+  .dept .email {  font-family: "JetBrains Mono", monospace; font-size: 12px;  color: var(--ink); letter-spacing: 0.3px;  text-decoration: none; border-bottom: 1px dashed var(--cyan);  width: max-content;
+  }
+  .dept .email:hover {  border-bottom-color: var(--ink); }
+  .dept .phone {  font-family: "JetBrains Mono", monospace; font-size: 12px;  color: var(--muted); letter-spacing: 0.3px;  text-align: right;
+  }
+
+  .who-grid {  margin-top: 48px;
+  border: 1px solid var(--border); background: var(--border);  display: grid; grid-template-columns: 1fr 1fr;  gap: 0px;
+  }
+  .who {  background: #fff; padding: 24px;  display: flex; gap: 16px;  align-items: start;
+  }
+  .who .av {  width: 56px; height: 56px;  border-radius: 100px;
+  background: var(--cyan);
+  display: flex; align-items: center;  justify-content: center;
+  font-family: "Archivo", sans-serif; font-weight: 800;  font-size: 16px;
+  color: var(--ink); flex: none;
+  }
+  .who .nm {  font-family: "Liberation Sans", "Inter", sans-serif; font-weight: 700;  font-size: 16px; color: var(--ink);
+  }
+  .who .rl {  font-family: "JetBrains Mono", monospace; font-size: 10px;  color: var(--cyan); letter-spacing: 0.8px;  margin: 4px 0 8px;
+  }
+  .who .ch {  font-family: "JetBrains Mono", monospace; font-size: 11px;  color: var(--ink); letter-spacing: 0.3px;  line-height: 1.5;
+  }
+  .who .ch a {  color: var(--ink); text-decoration: none;  border-bottom: 1px dashed var(--cyan); }
+
+  /* OFFICES */
+  .offices {  background: var(--beige); padding: 120px 120px;
+  }
+  .of-head {  display: grid; grid-template-columns: 320px 1fr;  gap: 48px; margin-bottom: 56px; }
+  .of-head .sn {  font-family: "JetBrains Mono", monospace; font-size: 11px;  letter-spacing: 1.32px; color: var(--muted); }
+  .of-head h2 {  margin: 8px 0 0;
+  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700; font-size: 64px;  line-height: 64px;
+  letter-spacing: -1.3px; color: var(--ink);  white-space: pre-line;
+  }
+  .of-head p {  margin: 0; font-size: 17px;  line-height: 28px; color: var(--ink-2);  max-width: 560px; }
+
+  .offices-grid {  display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr;  gap: 0px; background: var(--ink);  border: 1px solid var(--ink);
+  }
+  .office {  background: var(--beige); padding: 36px;  min-height: 360px;
+  display: flex; flex-direction: column;  gap: 16px;
+  }
+  .office.hq {  background: var(--ink); color: #fff; }
+  .office.hq .ttl {  color: #fff; }
+  .office.hq .lbl {  color: var(--cyan); }
+  .office.hq .ad {  color: rgba(255,255,255,0.7); }
+  .office.hq .more {  border-color: var(--cyan); color: var(--cyan); }
+  .office .lbl {  font-family: "JetBrains Mono", monospace; font-size: 11px;  letter-spacing: 1.1px; color: var(--cyan-soft);  display: flex; align-items: center;  gap: 8px;
+  }
+  .office .ttl {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700; font-size: 26px;  line-height: 28px;
+  letter-spacing: -0.4px; color: var(--ink);  margin: 0;
+  }
+  .office .ad {  font-size: 12px; line-height: 22px;  color: var(--ink-2); }
+  .office .row {  display: flex; flex-direction: column;  gap: 4px;
+  font-family: "JetBrains Mono", monospace; font-size: 11px;  color: var(--ink); letter-spacing: 0.3px;
+  }
+  .office.hq .row {  color: rgba(255,255,255,0.9); }
+  .office .row .k {  color: var(--muted);
+  font-family: "JetBrains Mono", monospace; font-size: 10px;  letter-spacing: 0.8px;
+  }
+  .office.hq .row .k {  color: rgba(255,255,255,0.5); }
+  .office .more {  margin-top: auto;
+  height: 38px;
+  border: 1px solid var(--ink);
+  display: flex; align-items: center;  justify-content: space-between;
+  padding: 0 16px;
+  font-family: "JetBrains Mono", monospace; font-size: 11px;  letter-spacing: 0.88px; color: var(--ink);
+  }
+  .office:hover .more:not([style]) {  background: var(--ink); color: #fff; }
+
+  /* MAP */
+  .map-section {  background: #fff; padding: 120px 120px;
+  }
+  .map-head {  display: grid; grid-template-columns: 320px 1fr;  gap: 48px; margin-bottom: 48px; }
+  .map-head .sn {  font-family: "JetBrains Mono", monospace; font-size: 11px;  letter-spacing: 1.32px; color: var(--muted); }
+  .map-head h2 {  margin: 8px 0 0;
+  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700; font-size: 56px;  line-height: 56px;
+  letter-spacing: -1.1px; color: var(--ink);
+  }
+  .map-head p {  margin: 0; color: var(--ink-2);  font-size: 16px; line-height: 24px;  max-width: 540px; }
+
+  .map-wrap {  position: relative; aspect-ratio: 16 / 7;  background: var(--beige); border: 1px solid var(--border);  overflow: hidden;
+  }
+  .map-svg {  position: absolute; inset: 0;  width: 100%; height: 100%; }
+  .map-controls {  position: absolute; top: 24px;  right: 24px;
+  display: flex; flex-direction: column;  gap: 4px;
+  background: #fff; border: 1px solid var(--border);
+  }
+  .map-controls button {  width: 40px; height: 40px;  border: none; background: #fff;  cursor: pointer; font-size: 18px;  color: var(--ink);
+  }
+  .map-controls button + button {  border-top: 1px solid var(--border); }
+  .map-legend {  position: absolute; bottom: 24px;  left: 24px;
+  background: #fff; border: 1px solid var(--border);  padding: 16px 16px; min-width: 280px;
+  }
+  .map-legend h4 {  margin: 0 0 8px;
+  font-family: "JetBrains Mono", monospace; font-size: 11px;  letter-spacing: 1.1px; color: var(--muted);
+  }
+  .map-legend .row {  display: flex; gap: 10px;  align-items: center;
+  font-size: 12px; color: var(--ink);  margin-top: 4px;
+  font-family: "Liberation Sans", "Inter", sans-serif;
+  }
+  .map-legend .row .dot {  width: 10px; height: 10px;  border-radius: 100px;
+  }
+
+  /* FAQ */
+  .faq-band {  background: var(--ink); color: #fff;  padding: 120px 120px;
+  }
+  .faq-head {  display: grid; grid-template-columns: 320px 1fr;  gap: 48px; margin-bottom: 48px; }
+  .faq-head .sn {  font-family: "JetBrains Mono", monospace; font-size: 11px;  letter-spacing: 1.32px; color: rgba(255,255,255,0.6); }
+  .faq-head h2 {  margin: 8px 0 0;
+  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700; font-size: 56px;  line-height: 56px;
+  letter-spacing: -1.1px; color: #fff;
+  }
+  .faq-head p {  margin: 0; color: rgba(255,255,255,0.65);  font-size: 16px; line-height: 24px;  max-width: 540px; }
+  .faq-list {  border-top: 1px solid rgba(255,255,255,0.15); }
+  .faq-q {  padding: 24px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  display: grid; grid-template-columns: 80px 1fr 40px;  gap: 32px; align-items: start;  cursor: pointer;
+  }
+  .faq-q .n {  font-family: "JetBrains Mono", monospace; font-size: 11px;  color: var(--cyan); letter-spacing: 0.88px;  padding-top: 4px;
+  }
+  .faq-q .qt {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700; font-size: 22px;  line-height: 28px;
+  letter-spacing: -0.3px; color: #fff;
+  }
+  .faq-q.open .qt {  color: var(--cyan); }
+  .faq-q .at {  font-size: 16px; line-height: 24px;  color: rgba(255,255,255,0.7);
+  margin-top: 8px;
+  display: none;
+  }
+  .faq-q.open .at {  display: block; }
+  .faq-q .tog {  font-size: 24px; color: rgba(255,255,255,0.6);  padding-top: 0px;
+  text-align: center;
+  }
+  .faq-q.open .tog::before {  content: "−"; }
+  .faq-q:not(.open) .tog::before {  content: "+"; }
+</style>
+</head>
+<body>
+<nav class="nav">
+    <a href="index.html" class="nav-logo">
+          <img src="assets/logo.png" alt="GOC-UZ" />
+        </a>
+    <div class="nav-links">
+      <a href="index.html#about" class="nav-link">О компании</a>
+      <a href="solutions.html" class="nav-link">Решения</a>
+      <a href="catalog.html" class="nav-link">Каталог</a>
+      <a href="news.html" class="nav-link">Новости</a>
+      <a href="gallery.html" class="nav-link">Галерея</a>
+      <a href="contacts.html" class="nav-link active">Контакты</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-switch">
+        <button class="active">RU</button><span class="sep">/</span>
+        <button>UZ</button><span class="sep">/</span>
+        <button>EN</button>
+      </div>
+      <a class="btn btn-cyan-outline" href="tel:+998781400000">Позвонить</a>
+      <a class="btn btn-cyan btn-arrow" href="#form">Заявка</a>
+    </div>
+  </nav>
+<div class="stage-wrap"><div class="stage" id="stage">
+<div class="page" data-screen-label="01 Contacts">
+<div class="breadcrumb-row">
+    <div class="breadcrumb"><a href="index.html">Главная</a><span class="sep">/</span><span class="current">Контакты</span></div>
+  </div>
+
+  <section class="chero">
+    <div>
+      <span class="chip">N°08 — Связаться</span>
+      <h1>Поговорим
+<span class="m">о вашем проекте.</span></h1>
+    </div>
+    <p>Закреплённый менеджер за 1 час. Подбор SKU, расчёт сроков и КП — в течение дня. Без обязательств, без спама, без CRM-воронок: пишите по делу — отвечаем по делу.</p>
+  </section>
+
+  <section class="qc-band">
+    <div class="qc-grid">
+      <a class="qc" href="tel:+998781400000">
+        <span class="lbl">📞 ТЕЛЕФОН</span>
+        <h3>+998 78 140 00 00</h3>
+        <div class="sub">единый номер · многоканальный</div>
+        <div class="meta"><span>Пн – Пт · 09:00 – 19:00</span><span>↗</span></div>
+      </a>
+      <a class="qc" href="mailto:info@goc-uz.com">
+        <span class="lbl">✉ EMAIL</span>
+        <h3>info@goc-uz.com</h3>
+        <div class="sub">общие вопросы, прайс, поставка</div>
+        <div class="meta"><span>Ответ в течение 2 ч</span><span>↗</span></div>
+      </a>
+      <a class="qc" href="#">
+        <span class="lbl">✈ TELEGRAM</span>
+        <h3>@goc_uz_sales</h3>
+        <div class="sub">мгновенный чат с менеджером</div>
+        <div class="meta"><span>09:00 – 21:00 UZT</span><span>↗</span></div>
+      </a>
+      <a class="qc" href="#">
+        <span class="lbl">🌐 WHATSAPP</span>
+        <h3>+998 90 140 00 00</h3>
+        <div class="sub">для иностранных партнёров · EN</div>
+        <div class="meta"><span>24/7 · бот + менеджер</span><span>↗</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="body-section" id="form">
+    <div class="form-card">
+      <div class="sn">N°08.01 — Форма заявки</div>
+      <h2>Опишите задачу.</h2>
+      <p class="intro">Подготовим КП за 1 час · согласуем сроки за 1 день · доставим документы в любое удобное время.</p>
+
+      <div class="type-pick">
+        <button class="active">КП на кабель<span class="sub">подбор SKU + цена</span></button>
+        <button>Решение под ключ<span class="sub">проект + монтаж</span></button>
+        <button>Стать партнёром<span class="sub">дилерство · OEM</span></button>
+      </div>
+
+      <div class="field">
+        <label>Имя <span class="req">*</span></label>
+        <input type="text" placeholder="Бахром Кадыров">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Компания <span class="req">*</span></label>
+          <input type="text" placeholder="ООО «Связь-проект»">
+        </div>
+        <div class="field">
+          <label>Должность</label>
+          <input type="text" placeholder="Главный инженер">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" placeholder="b.kadyrov@company.uz">
+        </div>
+        <div class="field">
+          <label>Телефон</label>
+          <input type="tel" placeholder="+998 90 000 00 00">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Направление</label>
+          <select>
+            <option>Магистральные ВОЛС</option>
+            <option>FTTH · Last mile</option>
+            <option>Дата-центр / кампус</option>
+            <option>ЛЭП · OPGW</option>
+            <option>Промышленность · ТЭК</option>
+            <option>Другое</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Объём, км</label>
+          <input type="text" placeholder="≈ 80">
+        </div>
+      </div>
+      <div class="field">
+        <label>Сообщение</label>
+        <textarea rows="3" placeholder="Кратко о проекте: длины, среда прокладки, сроки, спецтребования..."></textarea>
+      </div>
+
+      <div class="form-submit">
+        <a class="btn btn-arrow" href="#">Отправить заявку</a>
+        <div class="priv">Отправляя форму, вы соглашаетесь<br>с <a href="#">политикой обработки данных</a></div>
+      </div>
+
+      <div class="reply-time"><span class="dot"></span>Среднее время ответа на форму — 47 минут в рабочее время</div>
+    </div>
+
+    <div class="info-col">
+      <h3>Менеджеры по направлениям</h3>
+      <div class="dept-list">
+        <div class="dept">
+          <div>
+            <div class="name">Операторы · FTTx · backbone</div>
+            <div class="desc">Магистральные сети, last mile, агрегация</div>
+          </div>
+          <a class="email" href="mailto:operators@goc-uz.com">operators@goc-uz.com</a>
+          <span class="phone">вн. 201</span>
+        </div>
+        <div class="dept">
+          <div>
+            <div class="name">Энергетика · OPGW · ADSS</div>
+            <div class="desc">Грозозащитные тросы, подстанции, ЛЭП</div>
+          </div>
+          <a class="email" href="mailto:energy@goc-uz.com">energy@goc-uz.com</a>
+          <span class="phone">вн. 204</span>
+        </div>
+        <div class="dept">
+          <div>
+            <div class="name">Дата-центры и кампусы</div>
+            <div class="desc">MTP/MPO, OM3/4/5, корпоративная разводка</div>
+          </div>
+          <a class="email" href="mailto:dc@goc-uz.com">dc@goc-uz.com</a>
+          <span class="phone">вн. 207</span>
+        </div>
+        <div class="dept">
+          <div>
+            <div class="name">Промышленность · нефтегаз</div>
+            <div class="desc">FIRE-R, ARMOR, спец. исполнения</div>
+          </div>
+          <a class="email" href="mailto:industrial@goc-uz.com">industrial@goc-uz.com</a>
+          <span class="phone">вн. 211</span>
+        </div>
+        <div class="dept">
+          <div>
+            <div class="name">Партнёрство · дилерство</div>
+            <div class="desc">OEM, реселлеры, СНГ и ЦА</div>
+          </div>
+          <a class="email" href="mailto:partners@goc-uz.com">partners@goc-uz.com</a>
+          <span class="phone">вн. 240</span>
+        </div>
+        <div class="dept">
+          <div>
+            <div class="name">Пресс-служба</div>
+            <div class="desc">Интервью, комментарии, пресс-кит</div>
+          </div>
+          <a class="email" href="mailto:press@goc-uz.com">press@goc-uz.com</a>
+          <span class="phone">вн. 110</span>
+        </div>
+      </div>
+
+      <div class="who-grid">
+        <div class="who">
+          <div class="av">БК</div>
+          <div>
+            <div class="nm">Бахром Каримов</div>
+            <div class="rl">SALES DIRECTOR · РУЗ</div>
+            <div class="ch"><a href="#">@bkarimov</a><br>+998 90 140 02 01</div>
+          </div>
+        </div>
+        <div class="who">
+          <div class="av">ИЛ</div>
+          <div>
+            <div class="nm">Игорь Лебедев</div>
+            <div class="rl">EXPORT · СНГ · ЦА</div>
+            <div class="ch"><a href="#">@i_lebedev</a><br>+998 90 140 02 40</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICES -->
+  <section class="offices">
+    <div class="of-head">
+      <div>
+        <div class="sn">N°08.02 — География</div>
+        <h2>Офисы
+и заводы.</h2>
+      </div>
+      <p>Головной офис в Ташкенте, два производственных комплекса и три представительства. Производство — РУз, продажи — Узбекистан, Казахстан, Кыргызстан и Корея.</p>
+    </div>
+    <div class="offices-grid">
+      <div class="office hq">
+        <span class="lbl">★ ГОЛОВНОЙ ОФИС</span>
+        <h3 class="ttl">Ташкент</h3>
+        <div class="ad">Республика Узбекистан, 100015,<br>г. Ташкент, Мирабадский р-н,<br>ул. Шахрисабзская, 16, бизнес-центр «Mirabad Tower», 12 этаж</div>
+        <div class="row"><span class="k">ТЕЛЕФОН</span>+998 78 140 00 00</div>
+        <div class="row"><span class="k">EMAIL</span>info@goc-uz.com</div>
+        <div class="row"><span class="k">ЧАСЫ</span>Пн – Пт · 09:00 – 19:00</div>
+        <div class="more"><span>На карте ↗</span><span>41.31 N · 69.27 E</span></div>
+      </div>
+      <div class="office">
+        <span class="lbl">⚙ FACTORY N°1</span>
+        <h3 class="ttl">Чирчик</h3>
+        <div class="ad">Ташкентская обл., г. Чирчик,<br>СЭЗ «Ангрен», корпус B-3</div>
+        <div class="row"><span class="k">ПРОИЗВОДСТВО</span>4 800 км / год</div>
+        <div class="row"><span class="k">ЛИНИИ</span>A-1 · A-2 · A-3</div>
+        <div class="row"><span class="k">СОТРУДНИКОВ</span>118 человек</div>
+        <div class="more"><span>Маршрут ↗</span><span>41.46 N · 69.57 E</span></div>
+      </div>
+      <div class="office">
+        <span class="lbl">⚙ FACTORY N°2</span>
+        <h3 class="ttl">Янгиюль</h3>
+        <div class="ad">Ташкентская обл., г. Янгиюль,<br>ул. Промышленная, 4</div>
+        <div class="row"><span class="k">ПРОИЗВОДСТВО</span>OPGW · special</div>
+        <div class="row"><span class="k">ЗАПУСК ЛИНИИ</span>июнь 2026</div>
+        <div class="row"><span class="k">СОТРУДНИКОВ</span>42 человека</div>
+        <div class="more"><span>Маршрут ↗</span><span>41.11 N · 69.05 E</span></div>
+      </div>
+      <div class="office">
+        <span class="lbl">✈ ПРЕДСТАВИТЕЛЬСТВА</span>
+        <h3 class="ttl">Алматы<br>Сеул<br>Бишкек</h3>
+        <div class="ad" style="margin-top:auto">Региональные офисы продаж<br>и сервисной поддержки.</div>
+        <div class="more"><span>Контакты ↗</span><span>3 страны</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="map-section">
+    <div class="map-head">
+      <div>
+        <div class="sn">N°08.03 — Карта</div>
+        <h2>Где мы находимся.</h2>
+      </div>
+      <p>4 точки в Узбекистане и 3 региональных офиса. Кликабельная карта — нажмите маркер чтобы открыть карточку офиса.</p>
+    </div>
+    <div class="map-wrap">
+      <svg class="map-svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+        <!-- abstract Uzbekistan map shape -->
+        <defs>
+          <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#e6e5e0"/>
+          </pattern>
+        </defs>
+        <rect width="1600" height="700" fill="url(#dots)"/>
+        <path d="M120 360 L240 280 L360 240 L480 220 L600 200 L740 210 L880 240 L1020 250 L1140 290 L1220 340 L1240 420 L1180 480 L1080 510 L960 520 L840 540 L720 540 L600 510 L480 470 L360 440 L240 430 L160 410 Z"
+          fill="#fff" stroke="#0a0a0a" stroke-width="1.5"/>
+        <path d="M120 360 L240 280 L360 240 L480 220 L600 200 L740 210 L880 240 L1020 250 L1140 290 L1220 340"
+          fill="none" stroke="#0a0a0a" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.4"/>
+
+        <!-- regions labels -->
+        <text x="240" y="320" font-family="JetBrains Mono" font-size="11" fill="#999" letter-spacing="1">КАРАКАЛПАКСТАН</text>
+        <text x="540" y="420" font-family="JetBrains Mono" font-size="11" fill="#999" letter-spacing="1">БУХАРА</text>
+        <text x="780" y="440" font-family="JetBrains Mono" font-size="11" fill="#999" letter-spacing="1">САМАРКАНД</text>
+        <text x="1100" y="380" font-family="JetBrains Mono" font-size="11" fill="#999" letter-spacing="1">ФЕРГАНА</text>
+
+        <!-- pins -->
+        <!-- Tashkent HQ -->
+        <g transform="translate(1020 350)">
+          <circle r="18" fill="#00d6d6" opacity="0.3"/>
+          <circle r="10" fill="#0a0a0a"/>
+          <circle r="4" fill="#00d6d6"/>
+          <text x="20" y="6" font-family="Archivo" font-weight="800" font-size="18" fill="#0a0a0a">Ташкент</text>
+          <text x="20" y="24" font-family="JetBrains Mono" font-size="10" fill="#666" letter-spacing="0.5">★ HQ · 41.31 N · 69.27 E</text>
+        </g>
+        <!-- Chirchik -->
+        <g transform="translate(1080 320)">
+          <circle r="10" fill="#00d6d6"/>
+          <circle r="4" fill="#0a0a0a"/>
+          <text x="14" y="-2" font-family="Liberation Sans" font-weight="700" font-size="13" fill="#0a0a0a">Чирчик</text>
+          <text x="14" y="12" font-family="JetBrains Mono" font-size="10" fill="#666">Factory N°1</text>
+        </g>
+        <!-- Yangiyul -->
+        <g transform="translate(980 380)">
+          <circle r="10" fill="#00d6d6"/>
+          <circle r="4" fill="#0a0a0a"/>
+          <text x="-90" y="-2" font-family="Liberation Sans" font-weight="700" font-size="13" fill="#0a0a0a">Янгиюль</text>
+          <text x="-90" y="12" font-family="JetBrains Mono" font-size="10" fill="#666">Factory N°2 · 2026</text>
+        </g>
+        <!-- additional markers -->
+        <g transform="translate(720 380)">
+          <circle r="6" fill="#0a0a0a"/>
+          <text x="12" y="4" font-family="Liberation Sans" font-weight="500" font-size="12" fill="#666">Самарканд · сервис</text>
+        </g>
+        <g transform="translate(1180 360)">
+          <circle r="6" fill="#0a0a0a"/>
+          <text x="12" y="4" font-family="Liberation Sans" font-weight="500" font-size="12" fill="#666">Андижан · сервис</text>
+        </g>
+      </svg>
+      <div class="map-controls">
+        <button>+</button>
+        <button>−</button>
+        <button>⌖</button>
+      </div>
+      <div class="map-legend">
+        <h4>ЛЕГЕНДА</h4>
+        <div class="row"><span class="dot" style="background:#00d6d6"></span>Производство · 2 завода</div>
+        <div class="row"><span class="dot" style="background:#0a0a0a"></span>Сервис · 5 регионов</div>
+        <div class="row"><span class="dot" style="background:#999"></span>Сданные объекты · 47</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-band">
+    <div class="faq-head">
+      <div>
+        <div class="sn">N°08.04 — FAQ</div>
+        <h2>Частые
+вопросы.</h2>
+      </div>
+      <p>Самые регулярные вопросы перед заключением договора — собрали ответы. Если не нашли свой — напишите менеджеру направления выше.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-q open">
+        <span class="n">01 / 06</span>
+        <div>
+          <div class="qt">Какой минимальный объём заказа?</div>
+          <div class="at">Минимальный объём поставки — 500 метров. Для нестандартных конструкций — от 2 000 метров. Для серийных SKU из каталога — без минимума, отгружаем катушками от 250 m.</div>
+        </div>
+        <div class="tog"></div>
+      </div>
+      <div class="faq-q">
+        <span class="n">02 / 06</span>
+        <div><div class="qt">Сроки производства и доставки?</div></div>
+        <div class="tog"></div>
+      </div>
+      <div class="faq-q">
+        <span class="n">03 / 06</span>
+        <div><div class="qt">Какие сертификаты и стандарты соблюдаются?</div></div>
+        <div class="tog"></div>
+      </div>
+      <div class="faq-q">
+        <span class="n">04 / 06</span>
+        <div><div class="qt">Есть ли OTDR-паспорт на каждую катушку?</div></div>
+        <div class="tog"></div>
+      </div>
+      <div class="faq-q">
+        <span class="n">05 / 06</span>
+        <div><div class="qt">Условия оплаты и валюта расчётов?</div></div>
+        <div class="tog"></div>
+      </div>
+      <div class="faq-q">
+        <span class="n">06 / 06</span>
+        <div><div class="qt">Как стать дилером или OEM-партнёром?</div></div>
+        <div class="tog"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span class="footer-c">© 2019–2026 GOC-UZ · Joint Venture MSGOC × Uzbektelecom</span>
+    <div class="footer-links">
+      <a href="#">Политика</a><a href="#">Условия</a><a href="#">Сертификаты</a><a href="#">Designed by Webline</a>
+    </div>
+  </footer>
+
+</div></div></div>
+<script src="scale.js"></script>
+<script>
+  document.querySelectorAll('.faq-q').forEach(q => q.addEventListener('click', () => q.classList.toggle('open')));
+  document.querySelectorAll('.gtab, .topic, .type-pick button').forEach(t => t.addEventListener('click', () => {
+    const sibs = t.parentElement.children;
+    [...sibs].forEach(s => s.classList && s.classList.remove('active'));
+    t.classList.add('active');
+  }));
+</script>
+</body>
+</html>

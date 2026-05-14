@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<title>Соглашение с Узбекэнерго на OPGW · GOC-UZ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@400;500;600;700;800;900&family=Manrope:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* ---------- BREADCRUMB ---------- */
+  .breadcrumb-row { padding: 32px 120px 0; background: var(--offwhite); }
+  .breadcrumb { display: flex; gap: 16px; align-items: center;
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 0.88px; color: var(--muted); }
+  .breadcrumb a { color: var(--muted); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--ink); }
+  .breadcrumb .sep { color: var(--cyan); }
+  .breadcrumb .current { color: var(--ink); }
+
+  /* ---------- ARTICLE HEADER ---------- */
+  .ahead {
+    padding: 48px 120px 64px;
+    background: var(--offwhite);
+    display: grid; grid-template-columns: 1.1fr 1fr;
+    gap: 80px; align-items: end;
+    border-bottom: 1px solid var(--border);
+  }
+  .ahead .left .tag-row { display: flex; gap: 8px; align-items: center; margin-top: 16px; }
+  .ahead .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 32px; padding: 0 16px;
+    background: var(--ink); color: #fff;
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 0.8px;
+  }
+  .ahead .tag.cyan { background: var(--cyan); color: var(--ink); }
+  .ahead h1 {
+    font-family: "Liberation Sans", "Manrope", sans-serif;
+    font-weight: 700; font-size: 80px; line-height: 1;
+    letter-spacing: -1.8px; color: var(--ink);
+    margin: 24px 0 0; max-width: 880px;
+    text-wrap: pretty;
+  }
+  .ahead h1 .m { color: var(--muted); }
+  .ahead .deck { margin-top: 24px; max-width: 720px;
+    font-size: 24px; line-height: 32px; color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  .ahead .right { display: flex; flex-direction: column; gap: 24px; }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+  }
+  .meta-grid .cell { display: flex; flex-direction: column; gap: 4px; }
+  .meta-grid .lbl { font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 1.1px; color: var(--muted); }
+  .meta-grid .val { font-family: "Liberation Sans", "Manrope", sans-serif;
+    font-weight: 700; font-size: 16px; line-height: 24px; color: var(--ink); }
+  .author { display: flex; align-items: center; gap: 16px; }
+  .author .ava {
+    width: 48px; height: 48px; border-radius: 100px;
+    background: var(--cyan); border: 1px solid var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Archivo", sans-serif; font-weight: 800; font-size: 16px;
+    color: var(--ink);
+  }
+  .author .who { display: flex; flex-direction: column; }
+  .author .name { font-family: "Liberation Sans", "Manrope", sans-serif;
+    font-weight: 700; font-size: 16px; color: var(--ink); }
+  .author .role { font-family: "JetBrains Mono", monospace; font-size: 12px;
+    color: var(--muted); letter-spacing: 0.5px; margin-top: 4px; }
+  .share-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .share-row .lbl { font-family: "JetBrains Mono", monospace; font-size: 12px;
+    color: var(--muted); letter-spacing: 1.1px; margin-right: 8px; }
+  .share-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 32px; padding: 0 16px; border: 1px solid var(--border);
+    background: #fff; font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 0.8px; color: var(--ink); cursor: pointer; text-decoration: none;
+  }
+  .share-btn:hover { border-color: var(--ink); }
+
+  /* ---------- HERO IMAGE ---------- */
+  .hero-img-wrap {
+    margin: 0 120px; height: 640px; background: var(--beige);
+    border: 1px solid var(--cyan);
+    position: relative; overflow: hidden;
+    margin-top: 48px;
+  }
+  .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-img-cap {
+    position: absolute; left: 16px; bottom: 16px;
+    background: #fff; padding: 8px 16px;
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    color: var(--ink); letter-spacing: 0.5px;
+    border: 1px solid var(--border);
+  }
+
+  /* ---------- BODY ---------- */
+  .article-body-wrap {
+    padding: 96px 120px;
+    display: grid; grid-template-columns: 280px 1fr 280px;
+    gap: 80px; background: var(--offwhite);
+  }
+  .article-body-wrap aside.left {  position: sticky; top: 96px;
+    align-self: start; display: flex; flex-direction: column; gap: 24px;
+  }
+  .toc-title { font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 1.1px; color: var(--muted);
+    padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .toc-list { display: flex; flex-direction: column; gap: 0; }
+  .toc-list a {
+    display: flex; align-items: baseline; gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none; color: var(--ink-2);
+    font-family: "Liberation Sans", "Inter", sans-serif;
+    font-size: 16px; line-height: 24px;
+    text-wrap: pretty;
+  }
+  .toc-list a .n { color: var(--cyan-soft); font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 1.1px; flex-shrink: 0; }
+  .toc-list a:hover { color: var(--ink); }
+  .toc-list a.active { color: var(--ink); }
+
+  .reading-progress {
+    height: 4px; background: var(--border); position: relative; margin-top: 16px;
+  }
+  .reading-progress .bar { background: var(--cyan); width: 12%; height: 100%; }
+
+  .article-body { max-width: 880px; }
+  .article-body > * + * { margin-top: 32px; }
+  .article-body h2 {
+    margin: 64px 0 16px;
+    font-family: "Liberation Sans", "Manrope", sans-serif;
+    font-weight: 700; font-size: 44px; line-height: 1.1;
+    letter-spacing: -0.8px; color: var(--ink);
+    text-wrap: pretty;
+  }
+  .article-body h2 .sn { color: var(--cyan-soft); font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 1.1px; display: block; margin-bottom: 8px; }
+  .article-body h3 {
+    margin: 48px 0 16px;
+    font-family: "Liberation Sans", "Manrope", sans-serif;
+    font-weight: 700; font-size: 24px; line-height: 32px;
+    letter-spacing: -0.3px; color: var(--ink);
+  }
+  .article-body p {
+    font-family: "Liberation Sans", "Inter", sans-serif;
+    font-size: 16px; line-height: 32px;
+    color: var(--ink-2);
+    text-wrap: pretty;
+    margin: 0;
+  }
+  .article-body p.lead { font-size: 24px; line-height: 32px; color: var(--ink); }
+  .article-body p strong { font-weight: 700; color: var(--ink); }
+  .article-body p a { color: var(--cyan-soft); text-decoration: underline; text-underline-offset: 4px; }
+  .article-body p a:hover { color: var(--ink); }
+  .article-body ul { margin: 0; padding: 0; list-style: none; }
+  .article-body ul li {
+    position: relative; padding-left: 24px;
+    font-size: 16px; line-height: 32px; color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .article-body ul li + li { margin-top: 16px; }
+  .article-body ul li::before {
+    content: ""; position: absolute; left: 0; top: 16px;
+    width: 8px; height: 1px; background: var(--cyan-soft);
+  }
+
+  .callout {
+    border-left: 4px solid var(--cyan);
+    padding: 24px 32px; background: #fff; border: 1px solid var(--border);
+    border-left-width: 4px;
+  }
+  .callout .lbl { font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 1.1px; color: var(--cyan-soft); margin-bottom: 8px; }
+  .callout p { margin: 0;
+    font-family: "Liberation Sans", "Manrope", sans-serif;
+    font-weight: 700; font-size: 24px; line-height: 32px;
+    color: var(--ink); letter-spacing: -0.2px;
+    text-wrap: pretty;
+  }
+  .callout .src { margin-top: 16px; font-family: "JetBrains Mono", monospace;
+    font-size: 12px; color: var(--muted); letter-spacing: 0.5px; }
+
+  .figure {
+    background: var(--beige); position: relative;
+    aspect-ratio: 16 / 9; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .figure-cap {
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 0.5px; color: var(--muted);
+    margin-top: 16px;
+  }
+  .figure-cap .n { color: var(--cyan-soft); margin-right: 8px; }
+
+  /* spec table */
+  .spec-table {
+    width: 100%; border-collapse: collapse;
+    background: #fff; border: 1px solid var(--border);
+  }
+  .spec-table th, .spec-table td {
+    text-align: left;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    font-size: 16px; line-height: 24px;
+  }
+  .spec-table thead th {
+    background: var(--ink); color: #fff;
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 1.1px; font-weight: 500;
+    text-transform: uppercase;
+  }
+  .spec-table tbody tr:last-child td { border-bottom: none; }
+  .spec-table tbody td:first-child {
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 0.5px; color: var(--muted);
+    width: 240px;
+  }
+  .spec-table tbody td:nth-child(2) { color: var(--ink); font-weight: 500; }
+
+  /* image pair */
+  .img-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .img-pair .figure { aspect-ratio: 4 / 5; }
+
+  /* number stats */
+  .num-row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border); background: #fff;
+  }
+  .num-row .cell {
+    padding: 24px 24px;
+    border-left: 1px solid var(--border);
+  }
+  .num-row .cell:first-child { border-left: none; }
+  .num-row .cell .lbl { font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 1.1px; color: var(--muted); margin-bottom: 16px; text-transform: uppercase; }
+  .num-row .cell .val {
+    font-family: "Archivo", sans-serif; font-weight: 800;
+    font-size: 44px; line-height: 1; letter-spacing: -0.8px; color: var(--ink);
+  }
+  .num-row .cell .sub { margin-top: 8px;
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    color: var(--muted); letter-spacing: 0.5px;
+  }
+
+  /* sidebar right */
+  aside.right {  position: sticky; top: 96px;
+    align-self: start; display: flex; flex-direction: column; gap: 32px;
+  }
+  .keyfacts { background: #fff; border: 1px solid var(--border); }
+  .keyfacts .head { padding: 16px 24px; background: var(--ink); color: #fff;
+    font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 1.1px;
+  }
+  .keyfacts .body { padding: 16px 24px; }
+  .keyfacts .row { display: flex; justify-content: space-between; padding: 16px 0;
+    border-bottom: 1px solid var(--border); gap: 16px;
+  }
+  .keyfacts .row:last-child { border-bottom: none; }
+  .keyfacts .k { font-family: "JetBrains Mono", monospace; font-size: 12px;
+    color: var(--muted); letter-spacing: 0.5px; }
+  .keyfacts .v { font-family: "Liberation Sans", "Manrope", sans-serif;
+    font-weight: 700; font-size: 16px; color: var(--ink);
+    text-align: right; text-wrap: pretty;
+  }
+
+  .doc-card { background: var(--ink); color: #fff; padding: 24px; }
+  .doc-card .ld { font-family: "JetBrains Mono", monospace; font-size: 12px;
+    color: rgba(255,255,255,0.6); letter-spacing: 1.1px; }
+  .doc-card .ti {
+    margin-top: 16px; font-family: "Liberation Sans", "Manrope", sans-serif;
+    font-weight: 700; font-size: 24px; line-height: 32px; color: #fff;
+  }
+  .doc-card .list { margin-top: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .doc-card .list a {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.1);
+    text-decoration: none; color: #fff;
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .doc-card .list a .size { color: rgba(255,255,255,0.5); }
+  .doc-card .list a:hover { color: var(--cyan); }
+  .doc-card .list a:first-child { border-top: none; padding-top: 0; }
+
+  .cta-card { background: var(--cyan); padding: 24px; color: var(--ink); }
+  .cta-card .ld { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 1.1px; }
+  .cta-card .ti { margin-top: 16px;
+    font-family: "Liberation Sans", "Manrope", sans-serif;
+    font-weight: 700; font-size: 24px; line-height: 32px; color: var(--ink);
+  }
+  .cta-card .btn { margin-top: 24px; width: 100%; background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* ---------- FOOTNOTES + TAGS ---------- */
+  .end-row {
+    padding: 64px 120px; background: var(--offwhite);
+    display: grid; grid-template-columns: 1fr 480px; gap: 80px;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .end-row .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .end-row .tag {
+    display: inline-flex; align-items: center;
+    height: 32px; padding: 0 16px; border: 1px solid var(--border); background: #fff;
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 0.5px; color: var(--ink-2);
+    text-decoration: none;
+  }
+  .end-row .tag:hover { border-color: var(--ink); }
+  .footnotes h5 { margin: 0 0 16px;
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 1.1px; color: var(--muted); font-weight: 500;
+  }
+  .footnotes ol { margin: 0; padding: 0 0 0 24px;
+    font-size: 16px; line-height: 24px; color: var(--ink-2);
+  }
+  .footnotes ol li + li { margin-top: 8px; }
+  .footnotes ol li a { color: var(--cyan-soft); }
+
+  /* ---------- AUTHOR BIO ---------- */
+  .bio-row {
+    padding: 64px 120px; background: var(--ink); color: #fff;
+    display: grid; grid-template-columns: 320px 1fr 320px; gap: 80px; align-items: center;
+  }
+  .bio-ava {
+    width: 240px; height: 240px;
+    background: var(--cyan); border: 1px solid #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Archivo", sans-serif; font-weight: 800; font-size: 80px;
+    color: var(--ink);
+  }
+  .bio-mid .nm {
+    font-family: "Liberation Sans", "Manrope", sans-serif;
+    font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -0.8px;
+  }
+  .bio-mid .rl {
+    margin-top: 8px;
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    color: var(--cyan); letter-spacing: 1.1px;
+  }
+  .bio-mid p {
+    margin: 24px 0 0; font-size: 16px; line-height: 24px;
+    color: rgba(255,255,255,0.75); max-width: 580px;
+  }
+  .bio-right { display: flex; flex-direction: column; gap: 16px; align-items: flex-end; }
+  .bio-right .stat {
+    display: flex; flex-direction: column; gap: 4px;
+    text-align: right;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding: 16px 0;
+  }
+  .bio-right .stat .l { font-family: "JetBrains Mono", monospace; font-size: 12px;
+    color: rgba(255,255,255,0.55); letter-spacing: 1.1px; }
+  .bio-right .stat .v { font-family: "Archivo", sans-serif; font-weight: 800;
+    font-size: 32px; color: #fff; line-height: 1; }
+  .bio-right .links { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .bio-right .links a {
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 0.5px; color: rgba(255,255,255,0.7); text-decoration: none;
+  }
+  .bio-right .links a:hover { color: var(--cyan); }
+
+  /* ---------- RELATED ---------- */
+  .rel-section { padding: 120px 120px; background: var(--offwhite); }
+  .rel-head { display: grid; grid-template-columns: 390px 500px 1fr;
+    gap: 64px; align-items: end; margin-bottom: 48px;
+  }
+  .rel-head h2 {
+    font-family: "Liberation Sans", "Manrope", sans-serif;
+    font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -0.8px;
+    color: var(--ink); margin: 16px 0 0; white-space: pre-line;
+  }
+  .rel-head h2 .m { color: var(--muted); }
+  .rel-head p { margin: 0; font-size: 16px; line-height: 24px; color: var(--ink-2); }
+  .rel-head .all {
+    justify-self: end; align-self: end;
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 1.1px; color: var(--ink); text-decoration: none;
+    padding-bottom: 4px; border-bottom: 1px solid var(--ink);
+  }
+  .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; background: var(--cyan); border: 1px solid var(--cyan); }
+  .rel-grid .ncard { background: #fff; cursor: pointer; text-decoration: none; color: inherit;
+    display: flex; flex-direction: column; }
+  .rel-grid .ncard .img { position: relative; aspect-ratio: 5 / 3;
+    background: var(--beige); overflow: hidden; }
+  .rel-grid .ncard .img img { position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  .rel-grid .ncard:hover .img img { transform: scale(1.04); }
+  .rel-grid .ncard .tag { position: absolute; top: 16px; left: 16px;
+    background: #fff; padding: 4px 16px;
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 0.8px; color: var(--ink); border: 1px solid var(--border); }
+  .rel-grid .ncard .body { padding: 24px 24px; flex: 1; display: flex; flex-direction: column; }
+  .rel-grid .ncard .date { font-family: "JetBrains Mono", monospace; font-size: 12px;
+    color: var(--muted); letter-spacing: 0.88px; display: flex; gap: 16px; align-items: center; }
+  .rel-grid .ncard h4 { margin: 8px 0 0;
+    font-family: "Liberation Sans", "Manrope", sans-serif;
+    font-weight: 700; font-size: 24px; line-height: 32px;
+    letter-spacing: -0.3px; color: var(--ink);
+    text-wrap: pretty;
+  }
+  .rel-grid .ncard p { margin: 8px 0 0; font-size: 16px; line-height: 24px; color: var(--muted); text-wrap: pretty; }
+  .rel-grid .ncard .read { margin-top: auto; padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 0.88px; color: var(--cyan-soft);
+    display: flex; justify-content: space-between; }
+
+  /* ---------- SUBSCRIBE ---------- */
+  .sub-band {  padding: 80px 120px;
+    background: var(--cyan); color: var(--ink);
+    display: grid; grid-template-columns: 1fr 480px;  gap: 80px; align-items: center;
+  }
+  .sub-band h3 {  margin: 0; font-family: "Liberation Sans", "Manrope", sans-serif;
+    font-weight: 700; font-size: 44px;  line-height: 1;
+    letter-spacing: -0.8px; color: var(--ink);
+    white-space: pre-line;
+  }
+  .sub-band p {  margin: 16px 0 0; font-size: 16px;  line-height: 24px; color: var(--ink-2);  max-width: 520px; }
+  .sub-form {  display: flex; gap: 8px; }
+  .sub-form input {  flex: 1; height: 52px;  border: 1px solid var(--ink); background: #fff;  padding: 0 16px;
+    font-family: "Liberation Sans","Inter",sans-serif;
+    font-weight: 500; font-size: 16px;  color: var(--ink); outline: none;
+  }
+  .sub-form button {  height: 52px; padding: 0 24px;  background: var(--ink); color: #fff;
+    border: 1px solid var(--ink); cursor: pointer;
+    font-family: "Liberation Sans", sans-serif; font-weight: 700;  font-size: 12px; letter-spacing: 0.52px;
+  }
+  .sub-note {  font-family: "JetBrains Mono", monospace; font-size: 12px;
+    color: var(--ink-2); margin-top: 16px; letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo.png" alt="GOC-UZ" />
+    </a>
+    <div class="nav-links">
+      <a href="index.html#about" class="nav-link">О компании</a>
+      <a href="solutions.html" class="nav-link">Решения</a>
+      <a href="catalog.html" class="nav-link">Каталог</a>
+      <a href="news.html" class="nav-link active">Новости</a>
+      <a href="gallery.html" class="nav-link">Галерея</a>
+      <a href="contacts.html" class="nav-link">Контакты</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-switch">
+        <button class="active">RU</button>
+        <span class="sep">/</span>
+        <button>UZ</button>
+        <span class="sep">/</span>
+        <button>EN</button>
+      </div>
+      <a class="btn btn-cyan-outline" href="contacts.html">Позвонить</a>
+      <a class="btn btn-cyan btn-arrow" href="contacts.html">Заявка</a>
+    </div>
+  </nav>
+
+<div class="stage-wrap">
+<div class="stage" id="stage">
+<div class="page" data-screen-label="01 News Detail">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb-row">
+    <div class="breadcrumb">
+      <a href="index.html">Главная</a>
+      <span class="sep">/</span>
+      <a href="news.html">Новости</a>
+      <span class="sep">/</span>
+      <span class="current">Соглашение с Узбекэнерго на OPGW</span>
+    </div>
+  </div>
+
+  <!-- ARTICLE HEADER -->
+  <section class="ahead" data-screen-label="Article header">
+    <div class="left">
+      <span class="chip">N°07.5.01 — Партнёрства</span>
+      <div class="tag-row">
+        <span class="tag cyan">Партнёрства</span>
+        <span class="tag">OPGW</span>
+        <span class="tag">Энергетика</span>
+      </div>
+      <h1>Соглашение с&nbsp;Узбекэнерго на&nbsp;<span class="m">OPGW</span> для&nbsp;4&nbsp;областей.</h1>
+      <p class="deck">Рамочное соглашение на поставку 580&nbsp;км грозозащитного троса до конца 2027&nbsp;года. Перекрываем магистральные ЛЭП-110/220 кВ в&nbsp;Ферганской, Андижанской, Наманганской и&nbsp;Сурхандарьинской областях.</p>
+    </div>
+    <div class="right">
+      <div class="meta-grid">
+        <div class="cell">
+          <span class="lbl">Опубликовано</span>
+          <span class="val">06 февраля 2026</span>
+        </div>
+        <div class="cell">
+          <span class="lbl">Чтение</span>
+          <span class="val">5 минут · 1&nbsp;240 слов</span>
+        </div>
+        <div class="cell">
+          <span class="lbl">Категория</span>
+          <span class="val">Партнёрства</span>
+        </div>
+        <div class="cell">
+          <span class="lbl">Языки</span>
+          <span class="val">RU · EN</span>
+        </div>
+      </div>
+      <div class="author">
+        <div class="ava">ИК</div>
+        <div class="who">
+          <span class="name">Илхом Каримов</span>
+          <span class="role">Директор по&nbsp;развитию · GOC-UZ</span>
+        </div>
+      </div>
+      <div class="share-row">
+        <span class="lbl">Поделиться:</span>
+        <a class="share-btn" href="#">↗ Telegram</a>
+        <a class="share-btn" href="#">↗ LinkedIn</a>
+        <a class="share-btn" href="#">📋 Ссылка</a>
+        <a class="share-btn" href="#">⬇ PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO IMAGE -->
+  <div class="hero-img-wrap">
+    <img src="assets/industrial.png" alt="">
+    <div class="hero-img-cap">FIG. 01 — Подвеска OPGW на опоре ВЛ-220 кВ · Фергана, январь 2026</div>
+  </div>
+
+  <!-- BODY -->
+  <section class="article-body-wrap">
+    <!-- TOC -->
+    <aside class="left">
+      <div class="toc-title">В этой статье</div>
+      <div class="toc-list">
+        <a href="#s1" class="active"><span class="n">01</span>Контекст и&nbsp;объём</a>
+        <a href="#s2"><span class="n">02</span>Условия поставки</a>
+        <a href="#s3"><span class="n">03</span>Конструкция OPGW</a>
+        <a href="#s4"><span class="n">04</span>График и&nbsp;логистика</a>
+        <a href="#s5"><span class="n">05</span>Что дальше</a>
+      </div>
+      <div class="reading-progress"><div class="bar"></div></div>
+    </aside>
+
+    <!-- ARTICLE BODY -->
+    <article class="article-body">
+      <p class="lead">580 километров грозозащитного троса с&nbsp;интегрированным оптоволокном — это уже не&nbsp;разовая поставка, а&nbsp;программа. Мы&nbsp;закрываем потребность четырёх областей по&nbsp;модернизации ЛЭП-110/220 кВ&nbsp;на&nbsp;2026–2027 годы и&nbsp;берём на&nbsp;себя проектное сопровождение от&nbsp;катушки до&nbsp;муфтовых соединений.</p>
+
+      <h2 id="s1"><span class="sn">01 — Контекст</span>Что закрывает соглашение.</h2>
+
+      <p>Узбекэнерго перешёл от&nbsp;тендеров по&nbsp;отдельным участкам к&nbsp;рамочной модели: один поставщик, единая спецификация, синхронизированный график. Решение продиктовано тем, что прошлой осенью на&nbsp;трёх линиях одновременно встал монтаж&nbsp;— из-за разнокатушечных партий не&nbsp;сошлись параметры стыковки. Унификация снимает этот класс рисков.</p>
+
+      <p>Объём 580&nbsp;км распределён между четырьмя областями примерно поровну, но&nbsp;по&nbsp;конструкции разделяется на&nbsp;три профиля: стандартный OPGW-24, усиленный OPGW-48 для&nbsp;узлов с&nbsp;двумя направлениями связи и&nbsp;облегчённый OPGW-12 для&nbsp;коротких отводов. Спецификации согласовали в&nbsp;ноябре 2025 и&nbsp;закрепили в&nbsp;приложении к&nbsp;договору.</p>
+
+      <div class="num-row">
+        <div class="cell">
+          <span class="lbl">Объём</span>
+          <span class="val">580 км</span>
+          <span class="sub">3 профиля OPGW</span>
+        </div>
+        <div class="cell">
+          <span class="lbl">Областей</span>
+          <span class="val">4</span>
+          <span class="sub">Фергана · Андижан · Наманган · Сурхандарья</span>
+        </div>
+        <div class="cell">
+          <span class="lbl">Опор</span>
+          <span class="val">2 940</span>
+          <span class="sub">ВЛ-110 и&nbsp;ВЛ-220 кВ</span>
+        </div>
+        <div class="cell">
+          <span class="lbl">Срок</span>
+          <span class="val">Q4 2027</span>
+          <span class="sub">Поэтапная отгрузка</span>
+        </div>
+      </div>
+
+      <h2 id="s2"><span class="sn">02 — Условия</span>Поставка и&nbsp;ответственность.</h2>
+
+      <p>Договор закрывает поставку, шеф-монтаж и&nbsp;входной контроль. Монтажные бригады остаются на&nbsp;стороне региональных филиалов Узбекэнерго; мы&nbsp;даём прорабам короткий курс по&nbsp;разделке и&nbsp;закрытию муфт прямо в&nbsp;поле, плюс выделяем сервис-инженера на&nbsp;каждый участок свыше 40&nbsp;км. Это компромисс: контрагент сохраняет компетенцию в&nbsp;штате, но&nbsp;стандарт качества остаётся нашим.</p>
+
+      <div class="callout">
+        <div class="lbl">Цитата</div>
+        <p>Унификация поставщика на&nbsp;четыре области&nbsp;— это про управляемость графика, а&nbsp;не&nbsp;про объём. Мы&nbsp;считаем риск простоя ЛЭП в&nbsp;десятки миллионов сумов в&nbsp;сутки.</p>
+        <div class="src">— Бахром Усманов, заместитель главного инженера Узбекэнерго</div>
+      </div>
+
+      <p>Расчёты привязаны к&nbsp;курсу UZS на&nbsp;дату отгрузки, валютная составляющая в&nbsp;договоре зафиксирована&nbsp;— это снимает спор по&nbsp;импортным компонентам (стальной сердечник, гель). Гарантия&nbsp;— 20&nbsp;лет на&nbsp;конструкцию, 5&nbsp;лет на&nbsp;оптические параметры с&nbsp;ежегодным OTDR-контролем.</p>
+
+      <h2 id="s3"><span class="sn">03 — Конструкция</span>Что в&nbsp;OPGW.</h2>
+
+      <p>Грозозащитный трос с&nbsp;оптикой&nbsp;— штатный элемент модернизации ЛЭП. В&nbsp;нашей конструкции центральная труба из&nbsp;нержавеющей стали удерживает оптические модули в&nbsp;гидрофобном геле, поверх&nbsp;— повив проволок из&nbsp;алюминий-плакированной стали. Несущая способность рассчитана на&nbsp;климатику Узбекистана: предельная температура −40…+90&nbsp;°C, гололёд до&nbsp;25&nbsp;мм.</p>
+
+      <h3>Профили в&nbsp;поставке</h3>
+
+      <table class="spec-table">
+        <thead>
+          <tr><th>Параметр</th><th>OPGW-12</th><th>OPGW-24</th><th>OPGW-48</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Волокон</td><td>12 (G.652.D)</td><td>24 (G.652.D)</td><td>48 (G.652.D + G.655)</td></tr>
+          <tr><td>Диаметр</td><td>11,2 мм</td><td>13,6 мм</td><td>16,8 мм</td></tr>
+          <tr><td>Прочность</td><td>62 кН</td><td>80 кН</td><td>120 кН</td></tr>
+          <tr><td>Сопротивление</td><td>0,52 Ом/км</td><td>0,38 Ом/км</td><td>0,28 Ом/км</td></tr>
+          <tr><td>Длина строит.</td><td>4 000 м</td><td>4 000 м</td><td>3 000 м</td></tr>
+          <tr><td>Назначение</td><td>Отводы</td><td>Стандарт ВЛ-110</td><td>Узлы ВЛ-220</td></tr>
+        </tbody>
+      </table>
+
+      <p>Для&nbsp;стандартного профиля OPGW-24 наработана статистика по&nbsp;186&nbsp;км прошлогодних поставок в&nbsp;Самарканде. За&nbsp;14&nbsp;месяцев эксплуатации&nbsp;— ни&nbsp;одного отказа по&nbsp;оптике, два случая обрыва внешних повивов после грозовых событий, оба восстановлены без потери связи.</p>
+
+      <div class="img-pair">
+        <div>
+          <div class="figure"><img src="assets/factory.png" alt=""></div>
+          <div class="figure-cap"><span class="n">FIG. 02</span>Поперечный срез OPGW-48, цех №3, Ташкент</div>
+        </div>
+        <div>
+          <div class="figure"><img src="assets/aerial.png" alt=""></div>
+          <div class="figure-cap"><span class="n">FIG. 03</span>Тестовый монтаж в&nbsp;Намангане, декабрь 2025</div>
+        </div>
+      </div>
+
+      <h2 id="s4"><span class="sn">04 — График</span>Логистика и&nbsp;этапы.</h2>
+
+      <p>Соглашение разбито на&nbsp;шесть этапов с&nbsp;шагом 90–120&nbsp;км. Первая отгрузка&nbsp;— март 2026, Фергана. Последняя&nbsp;— четвёртый квартал 2027, Сурхандарья. Каждый этап включает входной контроль на&nbsp;заводе, ОТК на&nbsp;складе филиала, контрольный OTDR после монтажа.</p>
+
+      <ul>
+        <li><strong>Q1 2026.</strong> Запуск пилотного участка в&nbsp;Фергане — 60&nbsp;км, ВЛ-110&nbsp;кВ Маргилан—Куйганъяр.</li>
+        <li><strong>Q2 2026.</strong> Андижан, две магистрали по&nbsp;55&nbsp;км — расширение зоны покрытия диспетчерской связью.</li>
+        <li><strong>Q3 2026.</strong> Наманган, ВЛ-220&nbsp;кВ — переход на&nbsp;OPGW-48 в&nbsp;узловых пролётах.</li>
+        <li><strong>Q4 2026 — Q3 2027.</strong> Сурхандарья, четыре линии общим объёмом 260&nbsp;км.</li>
+        <li><strong>Q4 2027.</strong> Сдача программы, формирование 5-летнего сервисного контракта.</li>
+      </ul>
+
+      <h2 id="s5"><span class="sn">05 — Дальше</span>Что это меняет.</h2>
+
+      <p>Для&nbsp;нас рамочное соглашение&nbsp;— это переход на&nbsp;программный формат работы с&nbsp;энергетикой. Свободные мощности завода №1 по&nbsp;OPGW в&nbsp;2026 году загружены на&nbsp;78%, плюс открыли вторую линию повива с&nbsp;удвоенной производительностью&nbsp;— ввод запланирован на&nbsp;май. Это позволит нам&nbsp;параллельно вести проекты в&nbsp;Казахстане, не&nbsp;затрагивая узбекских поставок.</p>
+
+      <p>Для&nbsp;отрасли это сигнал, что унифицированные программы поставки работают: меньше тендерных циклов, выше предсказуемость графика, ниже разнобой в&nbsp;характеристиках. Мы&nbsp;ожидаем, что аналогичную модель в&nbsp;2026–2027 поднимут Узтрансгаз и&nbsp;Узжелдор. Готовимся.</p>
+
+      <p><a href="contacts.html">Связаться с&nbsp;коммерческим отделом</a>, если у&nbsp;вас программа модернизации ЛЭП или магистральных трасс на&nbsp;ближайшие 24&nbsp;месяца.</p>
+    </article>
+
+    <!-- SIDE -->
+    <aside class="right">
+      <div class="keyfacts">
+        <div class="head">Ключевые факты</div>
+        <div class="body">
+          <div class="row"><span class="k">Объём</span><span class="v">580 км</span></div>
+          <div class="row"><span class="k">Бюджет</span><span class="v">~$8,4 млн</span></div>
+          <div class="row"><span class="k">Сроки</span><span class="v">2026 – Q4 2027</span></div>
+          <div class="row"><span class="k">Этапов</span><span class="v">6</span></div>
+          <div class="row"><span class="k">Стандарт</span><span class="v">ГОСТ Р 52266</span></div>
+          <div class="row"><span class="k">Гарантия</span><span class="v">20 лет</span></div>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="ld">Документы</div>
+        <div class="ti">Соглашение и&nbsp;спецификации.</div>
+        <div class="list">
+          <a href="#"><span>↗ Пресс-релиз (RU)</span><span class="size">PDF · 240 КБ</span></a>
+          <a href="#"><span>↗ Спецификация OPGW</span><span class="size">PDF · 1,2 МБ</span></a>
+          <a href="#"><span>↗ Календарный план</span><span class="size">XLSX · 88 КБ</span></a>
+          <a href="#"><span>↗ Сертификаты</span><span class="size">ZIP · 4,8 МБ</span></a>
+        </div>
+      </div>
+
+      <div class="cta-card">
+        <div class="ld">N°07.5.01.CTA</div>
+        <div class="ti">Нужен OPGW для&nbsp;вашего проекта?</div>
+        <a href="contacts.html" class="btn">Запросить КП</a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- TAGS + FOOTNOTES -->
+  <section class="end-row">
+    <div>
+      <div class="tags">
+        <a href="#" class="tag">#OPGW</a>
+        <a href="#" class="tag">#Узбекэнерго</a>
+        <a href="#" class="tag">#Энергетика</a>
+        <a href="#" class="tag">#Партнёрства</a>
+        <a href="#" class="tag">#G.652.D</a>
+        <a href="#" class="tag">#Фергана</a>
+        <a href="#" class="tag">#Андижан</a>
+        <a href="#" class="tag">#Наманган</a>
+        <a href="#" class="tag">#Сурхандарья</a>
+      </div>
+    </div>
+    <div class="footnotes">
+      <h5>Источники</h5>
+      <ol>
+        <li>Пресс-релиз Узбекэнерго от&nbsp;06.02.2026. <a href="#">Открыть&nbsp;↗</a></li>
+        <li>ГОСТ Р&nbsp;52266 «Кабели волоконно-оптические. Технические условия». 2020.</li>
+        <li>Отчёт о&nbsp;поставках OPGW в&nbsp;Самарканде, GOC-UZ, 12.2025. <a href="#">PDF&nbsp;↗</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- BIO -->
+  <section class="bio-row">
+    <div class="bio-ava">ИК</div>
+    <div class="bio-mid">
+      <div class="nm">Илхом Каримов</div>
+      <div class="rl">Директор по&nbsp;развитию · GOC-UZ</div>
+      <p>Ведёт корпоративные программы поставки кабельной продукции для&nbsp;инфраструктурных операторов в&nbsp;Узбекистане, Казахстане и&nbsp;Кыргызстане. Запустил 14&nbsp;рамочных контрактов c&nbsp;2021&nbsp;года. До&nbsp;GOC-UZ — Узбекнефтегаз, проектный офис.</p>
+    </div>
+    <div class="bio-right">
+      <div class="stat"><span class="l">Статей</span><span class="v">24</span></div>
+      <div class="stat"><span class="l">В&nbsp;компании</span><span class="v">с&nbsp;2019</span></div>
+      <div class="stat"><span class="l">Программ</span><span class="v">14</span></div>
+      <div class="links">
+        <a href="mailto:karimov@goc-uz.com">↗ karimov@goc-uz.com</a>
+        <a href="#">↗ LinkedIn</a>
+        <a href="#">↗ Все статьи автора</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="rel-section">
+    <div class="rel-head">
+      <div>
+        <span class="chip">N°07.5.RELATED — Похожие материалы</span>
+        <h2>Читать дальше
+<span class="m">по теме.</span></h2>
+      </div>
+      <p>Партнёрства, проекты и&nbsp;технологии в&nbsp;энергетическом сегменте за&nbsp;последний квартал.</p>
+      <a href="news.html" class="all">Все новости ↗</a>
+    </div>
+    <div class="rel-grid">
+      <a class="ncard" href="news-detail.html">
+        <div class="img"><img src="assets/aerial.png" alt=""><span class="tag">Проекты</span></div>
+        <div class="body">
+          <div class="date"><span>28 января 2026</span><span>·</span><span>4 мин</span></div>
+          <h4>ВОЛС месторождения «Кокдумалак»: 86&nbsp;км сдано</h4>
+          <p>Условия: −40 до&nbsp;+90&nbsp;°C, FIRE-R, защита от&nbsp;грызунов. Все катушки прошли OTDR.</p>
+          <div class="read"><span>Читать ↗</span><span>RU</span></div>
+        </div>
+      </a>
+      <a class="ncard" href="news-detail.html">
+        <div class="img"><img src="assets/industrial.png" alt=""><span class="tag">Сертификация</span></div>
+        <div class="body">
+          <div class="date"><span>09 декабря 2025</span><span>·</span><span>4 мин</span></div>
+          <h4>ГОСТ Р&nbsp;52266: подтверждение по&nbsp;98 SKU</h4>
+          <p>Завершили цикл повторной сертификации основной линейки. Свидетельства в&nbsp;разделе документы.</p>
+          <div class="read"><span>Читать ↗</span><span>RU</span></div>
+        </div>
+      </a>
+      <a class="ncard" href="news-detail.html">
+        <div class="img"><img src="assets/factory.png" alt=""><span class="tag">Производство</span></div>
+        <div class="body">
+          <div class="date"><span>02 января 2026</span><span>·</span><span>3 мин</span></div>
+          <h4>2025 в&nbsp;цифрах: 1&nbsp;220&nbsp;км кабеля, 47&nbsp;проектов</h4>
+          <p>Годовой отчёт по&nbsp;выпуску, географии поставок и&nbsp;крупнейшим объектам 2025&nbsp;года.</p>
+          <div class="read"><span>Читать ↗</span><span>RU</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- SUBSCRIBE -->
+  <section class="sub-band">
+    <div>
+      <span class="chip">N°07.5.SUB — Подписка</span>
+      <h3>Раз в&nbsp;две недели
+о&nbsp;поставках и&nbsp;технологиях.</h3>
+      <p>Только то, что мы&nbsp;сами читаем в&nbsp;отрасли. Без рассылок партнёров.</p>
+    </div>
+    <div>
+      <form class="sub-form" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="email@company.uz">
+        <button type="submit">Подписаться</button>
+      </form>
+      <div class="sub-note">Согласие на&nbsp;обработку персональных данных. Отписка в&nbsp;любое время.</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-c">GOC—UZ © 2026 · Все права защищены</div>
+    <div class="footer-links">
+      <a href="#">Политика</a>
+      <a href="#">Документы</a>
+      <a href="#">Press</a>
+      <a href="contacts.html">Контакты</a>
+    </div>
+  </footer>
+
+</div>
+</div>
+</div>
+
+<script src="scale.js"></script>
+</body>
+</html>

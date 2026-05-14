@@ -1,0 +1,1588 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<title>GOC-UZ — Инфраструктура связи нового поколения</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@400;500;600;700;800;900&family=Manrope:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {  --cyan: rgb(0, 214, 214);
+  --cyan-soft: rgb(0, 167, 167);
+  --ink: rgb(17, 17, 17);
+    --ink-2: rgb(30, 30, 30);  --muted: rgb(108, 108, 108);
+  --border: rgb(230, 229, 224);
+  --beige: rgb(242, 241, 236);
+  --offwhite: rgb(250, 250, 247);
+  --blue: rgb(0, 80, 240);
+  --blue-deep: rgb(2, 55, 162);
+  }
+
+  * {  box-sizing: border-box; }
+  html, body {  margin: 0; padding: 0;  background: #f5f5f5; }
+  body {  font-family: "Inter", system-ui, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  }
+
+  /* Scaled stage */
+  .stage-wrap {  width: 100vw; min-height: 100vh;  overflow-x: hidden; background: #f5f5f5; }
+  .stage {  max-width: 1920px;
+  transform-origin: top left;
+  background: var(--offwhite);
+  margin: 0 auto;
+  }
+  /* The page itself */
+  .page {  position: relative;
+  width: 1920px;
+  background: var(--offwhite);
+  overflow: hidden;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav {  position: fixed; top: 0;  left: 0; right: 0;  width: 100%;
+  height: 64px;
+  background: rgba(250, 250, 247, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  }
+  .stage-wrap {  padding-top: 64px; }
+  .nav .nav-link {  font-size: 12px; padding-bottom: 4px; }
+  .nav .nav-logo {  font-size: 16px; }
+  .nav .nav-logo img { display: block; height: 36px; width: auto; }
+  .nav .nav-logo .dot {  width: 14px; height: 14px; }
+  .nav .btn {  height: 36px; font-size: 12px;  padding: 0 16px; }
+  .nav .btn-cyan, .nav .btn-arrow {  padding-right: 32px; }
+  .nav .nav-links {  gap: 24px; margin-left: 36px; }
+  .nav .lang-switch, .nav .lang-switch button {  font-size: 12px; }
+  .nav-logo {  display: flex; align-items: center;  gap: 8px;
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.2px;
+  color: var(--ink);
+  }
+  .nav-logo .dot {  width: 18px; height: 18px;  transform: rotate(45deg);
+  background: var(--cyan);
+  border: 1.5px solid var(--ink);
+  }
+  .nav-links {  margin-left: auto;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding-right: 24px;
+  }
+  .nav-link {  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 20px;
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+  transition: border-color .15s;
+  }
+  .nav-link.active {  border-bottom-color: var(--ink); }
+  .nav-link:hover {  border-bottom-color: var(--ink); }
+  .nav-actions {  display: flex; gap: 11px;  align-items: center;
+  margin-left: auto;
+  }
+  .lang-switch {  display: flex; gap: 8px;  align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink-2);
+  }
+  .lang-switch .active-lang {  color: var(--ink); font-weight: 500; }
+  .lang-switch .sep {  color: var(--muted); }
+  .lang-switch button {  all: unset; cursor: pointer;  color: var(--muted);
+  }
+  .lang-switch button:hover, .lang-switch button.active {  color: var(--ink); }
+
+  /* ---------- BUTTONS ---------- */
+  .btn {  display: inline-flex; align-items: center;  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 100px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: "Liberation Sans", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.52px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, color .15s, transform .15s;
+  }
+  .btn:hover {  background: var(--ink); color: #fff; }
+  .btn-cyan {  background: var(--cyan); border-color: var(--cyan);  color: var(--ink);
+  padding-right: 32px; position: relative;
+  }
+  .btn-cyan::after {  content: "";
+  position: absolute; right: 16px;  top: 50%;
+  width: 8px; height: 8px;  border-top: 1.5px solid var(--ink);
+  border-right: 1.5px solid var(--ink);
+  transform: translateY(-50%) rotate(45deg);
+  }
+  .btn-cyan:hover {  background: #00f0f0; border-color: #00f0f0;  color: var(--ink); }
+  .btn-arrow {  padding-right: 32px; position: relative;
+  }
+  .btn-arrow::after {  content: "";
+  position: absolute; right: 16px;  top: 50%;
+  width: 8px; height: 8px;  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+  }
+
+  .btn-cyan-outline {  border-color: var(--cyan); color: var(--ink);
+  }
+
+  /* ---------- SECTION CHIP LABEL ---------- */
+  .chip {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 1.32px;
+  color: var(--muted);
+  text-transform: none;
+  display: block;
+  }
+  .chip-white {  color: rgba(255,255,255,0.7); }
+  .chip-faint {  color: rgba(255,255,255,0.5); }
+
+  /* ---------- HERO ---------- */
+  .hero {  position: relative;
+  width: 1920px;
+  padding: 120px 120px 80px;
+  background: var(--offwhite);
+  }
+  .hero-bg {  position: absolute;
+  inset: 0 0 auto 0;
+  width: 1920px; height: 1288px;  opacity: 0.4;
+  background: url("assets/hero-bg.png") center / cover no-repeat;
+  pointer-events: none;
+  }
+  .hero-inner {  position: relative; text-align: var(--hero-align, left); }
+  .hero-headline {  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: var(--hero-size, 120px);
+  line-height: var(--hero-lh, 1.2);
+  letter-spacing: -4.1px;
+  color: var(--ink);
+  margin: 32px 0 0;
+  }
+  .hero-headline .muted {  color: var(--muted);
+  font-size: inherit;
+  }
+  .hero-headline .indent {  padding-left: 0.5em; }
+  .hero-meta {  margin-top: 80px; }
+  .hero-sub {  margin-top: 24px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink-2);
+  max-width: 580px;
+  }
+  .hero-ctas {  margin-top: 24px;
+  display: flex; gap: 10px;
+  }
+  .hero-stats {  margin-top: 96px;
+  width: 1680px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 32px 0;
+  }
+  .stat {  padding: 0 24px; border-left: 1px solid var(--border); }
+  .stat:first-child {  border-left: none; padding-left: 0; }
+  .stat-label {  display: flex; justify-content: space-between;  align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.32px;
+  color: var(--muted);
+  margin-bottom: 16px;
+  }
+  .stat-value {  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--ink);
+  }
+  .stat-sub {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+  letter-spacing: 0.7px;
+  }
+
+  /* ---------- COMPANY (Section 2) ---------- */
+  .section-company {  position: relative;
+  width: 1920px;
+  padding: 0 120px;
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 790px 1fr;
+  gap: 96px;
+  align-items: start;
+  }
+  .factory-card {  position: relative;
+  width: 790px;
+  height: 987.5px;
+  background: var(--beige);
+  overflow: hidden;
+  }
+  .factory-card img {  position: absolute; inset: 0;  width: 100%; height: 100%;  object-fit: cover;
+  }
+  .factory-tag {  position: absolute;
+  left: 20px; top: 20px;  padding: 8px 8px;
+  background: rgba(17,17,17,0.85);
+  color: #fff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.88px;
+  }
+  .company-right {  width: 790px;
+  }
+  .company-right .chip {  margin-bottom: 24px; }
+  .company-h {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 68px;
+  letter-spacing: -1.44px;
+  color: var(--ink);
+  margin: 0;
+  white-space: pre-line;
+  }
+  .company-p {  margin-top: 24px;
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--ink-2);
+  max-width: 790px;
+  }
+  .read-more {  display: inline-block;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--cyan-soft);
+  text-decoration: none;
+  }
+  .iso-row {  margin-top: 32px;
+  display: flex; gap: 14px;  width: 420px;
+  }
+  .iso-row img {  width: 203px; height: 287px;  object-fit: cover;
+  background: #fff;
+  }
+  .factory-blurb {  margin-top: 32px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--muted);
+  white-space: pre-line;
+  }
+  .factory-stats {  margin-top: 16px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 16px 0;
+  }
+  .factory-stat {  padding: 0 24px; border-left: 1px solid var(--border); }
+  .factory-stat:first-child {  border-left: none; padding-left: 0; }
+  .factory-stat .label {  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  color: var(--muted);
+  margin-bottom: 16px;
+  }
+  .factory-stat .value {  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.8px;
+  color: var(--ink);
+  }
+  .factory-stat .sub {  margin-top: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  }
+
+  /* ---------- MISSION ---------- */
+  .section-mission {  position: relative;
+  width: 1920px;
+  background: var(--offwhite, #f6f4ef);
+  border-top: 1px solid var(--border, #e6e5e0);
+  padding: 120px 120px 120px;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 80px;
+  align-items: start;
+  }
+  .mission-left {  position: sticky; top: 40px;  display: flex; flex-direction: column;  gap: 24px; }
+  .mission-left .chip {  align-self: flex-start; }
+  .mission-quote {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.32px;
+  color: var(--muted, #6c6c6c);
+  line-height: 20px;
+  padding-left: 16px;
+  border-left: 1px solid var(--cyan, #00d6d6);
+  margin-top: 24px;
+  text-transform: uppercase;
+  }
+  .mission-quote strong {  color: var(--ink, #111); font-weight: 500;  display: block; margin-top: 6px;  letter-spacing: 0.88px; }
+  .mission-h {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 80px;
+  line-height: 80px;
+  letter-spacing: -1.8px;
+  color: var(--ink, #111);
+  margin: 0;
+  white-space: pre-line;
+  text-wrap: pretty;
+  }
+  .mission-h .accent {  color: var(--cyan, #00d6d6); }
+  .mission-body {  display: flex; flex-direction: column;  gap: 24px; max-width: 920px; }
+  .mission-body p {  margin: 0;
+  font-family: "Liberation Sans", "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 32px;
+  color: var(--ink-2, #2a2a2a);
+  text-wrap: pretty;
+  }
+  .mission-body p strong {  color: var(--ink, #111); font-weight: 700; }
+  .mission-extra {  display: none; flex-direction: column;  gap: 24px; }
+  .mission.expanded .mission-extra {  display: flex; }
+  .mission-dirs {  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0px;
+  background: var(--border, #e6e5e0);
+  border: 1px solid var(--border, #e6e5e0);
+  margin-top: 8px;
+  }
+  .mission-dir {  background: #fff;
+  padding: 24px 24px;
+  min-height: 168px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  }
+  .mission-dir .n {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  color: var(--cyan, #00d6d6);
+  }
+  .mission-dir .t {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.3px;
+  color: var(--ink, #111);
+  margin-top: auto;
+  }
+  .mission-dir .arr {  position: absolute; top: 22px;  right: 22px;
+  font-family: "JetBrains Mono", monospace;
+  color: var(--muted, #6c6c6c);
+  font-size: 12px;
+  }
+  .mission-toggle-row {  display: flex; align-items: center;  gap: 24px;
+  margin-top: 8px;
+  }
+  .mission-toggle {  appearance: none;
+  background: transparent;
+  border: 1px solid var(--ink, #111);
+  color: var(--ink, #111);
+  padding: 16px 24px;
+  cursor: pointer;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.32px;
+  text-transform: uppercase;
+  display: inline-flex; align-items: center;  gap: 16px;
+  }
+  .mission-toggle:hover {  background: var(--ink, #111); color: #fff; }
+  .mission-toggle .icn {  transition: transform .2s; display: inline-block; }
+  .mission.expanded .mission-toggle .icn {  transform: rotate(180deg); }
+  .mission.expanded .mission-toggle .lbl-collapsed {  display: none; }
+  .mission:not(.expanded) .mission-toggle .lbl-expanded {  display: none; }
+  .mission-toggle-meta {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.88px;
+  color: var(--muted, #6c6c6c);
+  }
+
+  /* ---------- OPTICS (Section 3) ---------- */
+  .section-optics {  position: relative;
+  width: 1920px;
+  margin-top: 120px;
+  border-top: 1px solid var(--cyan);
+  border-bottom: 1px solid var(--cyan);
+  background: var(--offwhite);
+  }
+  .optics-head {  padding: 80px 120px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  }
+  .optics-title {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 68px;
+  letter-spacing: -1.44px;
+  color: var(--ink);
+  margin: 16px 0 0;
+  white-space: pre-line;
+  }
+  .optics-p {  align-self: end;
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--ink-2);
+  white-space: pre-line;
+  max-width: 600px;
+  }
+  .optics-grid {  margin: 64px 120px 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-top: 1px solid var(--cyan);
+  border-bottom: 1px solid var(--cyan);
+  }
+  .optics-cell {  padding: 24px 24px;
+  border-left: 1px solid var(--cyan);
+  min-height: 341px;
+  display: flex; flex-direction: column;  cursor: pointer;
+  transition: background .15s;
+  }
+  .optics-cell:first-child {  border-left: none; }
+  .optics-cell:hover {  background: rgba(0,214,214,0.05); }
+  .optics-cell .top {  display: flex; justify-content: space-between;  align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.88px;
+  color: var(--cyan);
+  }
+  .optics-cell .top .arrow {  font-size: 16px; }
+  .optics-cell .bottom {  margin-top: auto; }
+  .optics-cell h3 {  margin: 0 0 16px;
+  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 24px;
+  letter-spacing: -0.22px;
+  color: var(--ink);
+  }
+  .optics-cell p {  margin: 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--muted);
+  }
+  .optics-bottom-pad {  height: 80px; }
+
+  /* ---------- SOLUTIONS (Section 4) ---------- */
+  .section-solutions {  position: relative;
+  width: 1920px;
+  padding: 120px 120px 0;
+  }
+  .sol-head {  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 64px;
+  }
+  .sol-title {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 68px;
+  letter-spacing: -1.44px;
+  margin: 16px 0 0;
+  white-space: pre-line;
+  }
+  .sol-p {  align-self: end;
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--ink-2);
+  white-space: pre-line;
+  }
+  .sol-grid {  background: var(--cyan);
+  display: grid;
+  grid-template-columns: 979px 700px;
+  grid-template-rows: 460px 460px;
+  gap: 0px;
+  border: 1px solid var(--cyan);
+  }
+  .sol-cell {  position: relative;
+  padding: 32px 32px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  }
+  .sol-cell.light {  background: #fff; color: var(--ink); }
+  .sol-cell.dark {  background: var(--ink); color: #fff; }
+  .sol-cell.beige {  background: var(--beige); color: var(--ink); }
+  .sol-num {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  opacity: 0.7;
+  }
+  .sol-corner {  position: absolute;
+  top: 32px; right: 32px;  width: 44px; height: 44px;  border-radius: 100px;
+  background: var(--cyan);
+  display: flex; align-items: center;  justify-content: center;
+  border: 1px solid var(--ink);
+  }
+  .sol-cell.dark .sol-corner {  border-color: #fff; }
+  .sol-corner::after {  content: "";
+  width: 10px; height: 10px;  border-top: 1.5px solid var(--ink);
+  border-right: 1.5px solid var(--ink);
+  transform: rotate(45deg) translate(-1px,1px);
+  }
+  .sol-cell.dark .sol-corner::after {  border-top-color: #fff; border-right-color: #fff;
+  }
+  .sol-image {  position: absolute;
+  right: 0; bottom: 0;  width: 60%; height: 90%;  pointer-events: none;
+  }
+  .sol-image img {  width: 100%; height: 100%;  object-fit: contain; object-position: right bottom;
+  }
+  .sol-cell .text-block {  margin-top: auto; max-width: 460px;  position: relative; z-index: 2;
+  }
+  .sol-h {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 52px;
+  letter-spacing: -1.12px;
+  margin: 0 0 24px;
+  white-space: pre-line;
+  }
+  .sol-desc {  font-size: 16px;
+  line-height: 20px;
+  opacity: 0.7;
+  white-space: pre-line;
+  margin: 0;
+  }
+
+  /* ---------- CONFIGURATOR (Section 5) ---------- */
+  .section-configurator {  position: relative;
+  width: 1920px;
+  margin-top: 120px;
+  background: var(--blue);
+  color: #fff;
+  padding: 120px 120px 96px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  }
+  .config-left .chip {  color: rgba(255,255,255,0.7); margin-bottom: 32px; }
+  .config-h {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 80px;
+  line-height: 84px;
+  letter-spacing: -1.76px;
+  color: #fff;
+  margin: 0;
+  white-space: pre-line;
+  }
+  .config-p {  margin-top: 32px;
+  font-size: 16px;
+  line-height: 28px;
+  color: rgba(255,255,255,0.9);
+  max-width: 520px;
+  }
+  .config-or {  margin-top: 80px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 1.1px;
+  }
+  .config-or-text {  margin-top: 8px;
+  font-size: 16px;
+  line-height: 28px;
+  color: rgba(255,255,255,0.9);
+  max-width: 520px;
+  }
+  .config-or-text a {  color: #fff; text-decoration: underline; }
+
+  .config-form {  border-top: 1px solid rgba(255,255,255,0.15);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  padding: 8px 0;
+  }
+  .config-row {  display: flex; align-items: center;  gap: 0;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  position: relative;
+  }
+  .config-row:last-of-type {  border-bottom: none; }
+  .config-row .field-label {  width: 220px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 16px;
+  letter-spacing: 1.1px;
+  color: #fff;
+  }
+  .config-row .field-value {  flex: 1;
+  font-family: "Liberation Sans", "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: rgba(255,255,255,0.5);
+  background: transparent;
+  border: none;
+  outline: none;
+  letter-spacing: -0.2px;
+  }
+  .config-row select,
+  .config-row input {  flex: 1;
+  font-family: "Liberation Sans", "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: rgba(255,255,255,0.5);
+  background: transparent;
+  border: none;
+  outline: none;
+  letter-spacing: -0.2px;
+  appearance: none;
+  -webkit-appearance: none;
+  }
+  .config-row select option {  color: var(--ink); }
+  .config-row .caret {  width: 12px; height: 7px;  margin-left: auto;
+  background: none;
+  color: #fff;
+  }
+  .config-row .caret::after {  content: "";
+  display: block;
+  width: 8px; height: 8px;  border-bottom: 1.5px solid #fff;
+  border-right: 1.5px solid #fff;
+  transform: rotate(45deg);
+  margin-top: 0px;
+  }
+  .config-row .unit {  font-family: "JetBrains Mono", monospace;
+  font-size: 16px;
+  color: #fff;
+  margin-left: 8px;
+  }
+  .config-footer {  margin-top: 48px;
+  display: flex; align-items: center;  gap: 24px;
+  }
+  .config-footer .estimate-label {  font-family: "JetBrains Mono", monospace;
+  font-size: 16px;
+  letter-spacing: 0.72px;
+  color: #fff;
+  }
+  .config-footer .estimate-value {  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: #fff;
+  letter-spacing: -0.2px;
+  }
+  .config-footer .btn {  margin-left: auto; }
+
+  /* ---------- CATALOG (Section 6) ---------- */
+  .section-catalog {  position: relative;
+  width: 1920px;
+  padding: 120px 120px 0;
+  }
+  .cat-head {  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 64px;
+  }
+  .cat-title {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 68px;
+  letter-spacing: -1.44px;
+  margin: 16px 0 0;
+  white-space: pre-line;
+  }
+  .cat-p {  align-self: end;
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--ink-2);
+  white-space: pre-line;
+  }
+  .cat-tabs {  display: flex; gap: 32px;  margin: 0 0 48px;
+  border-bottom: 1px solid var(--border);
+  }
+  .cat-tab {  display: inline-flex; align-items: baseline;  gap: 8px;
+  padding: 16px 4px;
+  font-family: "Liberation Sans", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  background: none; border-top: none;  border-left: none; border-right: none;
+  }
+  .cat-tab .count {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  }
+  .cat-tab.active {  color: var(--ink);
+  border-bottom-color: var(--ink);
+  }
+  .cat-grid {  background: var(--cyan);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0px;
+  border: 1px solid var(--cyan);
+  }
+  .cat-card {  background: #fff;
+  padding: 0;
+  display: flex; flex-direction: column;  cursor: pointer;
+  }
+  .cat-card .img {  position: relative;
+  height: 418px;
+  background: var(--beige);
+  overflow: hidden;
+  }
+  .cat-card .img img {  position: absolute; inset: 0;  width: 100%; height: 100%;  object-fit: cover;
+  transition: transform .3s;
+  }
+  .cat-card:hover .img img {  transform: scale(1.04); }
+  .cat-card .sku {  position: absolute;
+  top: 15px; left: 16px;  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  }
+  .cat-card .info {  padding: 24px 24px 0; }
+  .cat-card h4 {  margin: 0 0 4px;
+  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 32px;
+  letter-spacing: -0.2px;
+  color: var(--ink);
+  }
+  .cat-card .sub {  font-size: 12px;
+  line-height: 20px;
+  color: var(--muted);
+  }
+  .cat-card .more {  margin: 24px 24px 24px;
+  height: 44px;
+  border: 1px solid var(--cyan);
+  display: flex; align-items: center;  justify-content: flex-end;
+  padding-right: 16px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 16px;
+  letter-spacing: 0.88px;
+  color: var(--cyan-soft);
+  }
+  .cat-cta {  display: flex; justify-content: center;  margin-top: 48px;
+  }
+
+  /* ---------- WHY (Section 7) ---------- */
+  .section-why {  position: relative;
+  width: 1920px;
+  margin-top: 120px;
+  background: var(--beige);
+  padding: 120px 120px;
+  }
+  .why-head {  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  }
+  .why-title {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 68px;
+  letter-spacing: -1.44px;
+  margin: 16px 0 0;
+  white-space: pre-line;
+  }
+  .why-grid {  margin-top: 64px;
+  border-top: 1px solid var(--cyan);
+  border-bottom: 1px solid var(--cyan);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  }
+  .why-cell {  padding: 32px 24px;
+  border-left: 1px solid var(--cyan);
+  min-height: 268px;
+  display: flex; flex-direction: column;
+  }
+  .why-cell:first-child {  border-left: none; }
+  .why-cell .num {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--cyan);
+  letter-spacing: 0.88px;
+  margin-bottom: auto;
+  }
+  .why-cell h3 {  margin: 0 0 8px;
+  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.05;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+  }
+  .why-cell p {  margin: 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--muted);
+  white-space: pre-line;
+  }
+  .why-trust {  margin-top: 64px;
+  }
+  .why-trust-label {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  color: var(--muted);
+  margin-bottom: 24px;
+  }
+  .why-trust-row {  display: flex; gap: 24px;  align-items: center;
+  flex-wrap: wrap;
+  }
+  .trust-logo {  width: 220px; height: 74px;  background: #fff;
+  border: 1px solid var(--border);
+  display: flex; align-items: center;  justify-content: center;
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+  }
+  .trust-logo small {  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 4px;
+  letter-spacing: 0;
+  }
+
+  /* ---------- NEWS (Section 7.5) ---------- */
+  .section-news {  position: relative;
+  width: 1920px;
+  background: var(--offwhite);
+  padding: 120px 120px 120px;
+  }
+  .news-head {  display: grid; grid-template-columns: 390px 500px 1fr;  gap: 64px;
+  align-items: end; margin-bottom: 48px;
+  }
+  .news-h {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700; font-size: 64px;  line-height: 1;
+  letter-spacing: -1.2px; color: var(--ink);
+  margin: 16px 0 0; white-space: pre-line;
+  }
+  .news-h .m {  color: var(--muted); }
+  .news-lead {  font-size: 16px; line-height: 24px;  color: var(--ink-2); margin: 0; }
+  .news-all {  justify-self: end; align-self: end;  font-family: "JetBrains Mono", monospace;
+  font-size: 12px; letter-spacing: 1.1px;  color: var(--ink); text-decoration: none;
+  padding-bottom: 4px; border-bottom: 1px solid var(--ink);
+  }
+  .news-grid-lp {  display: grid; grid-template-columns: repeat(3, 1fr);  gap: 0px;
+  background: var(--cyan); border: 1px solid var(--cyan);
+  }
+  .news-grid-lp .ncard {  background: #fff; cursor: pointer;  text-decoration: none; color: inherit;
+  display: flex; flex-direction: column;
+  }
+  .news-grid-lp .ncard .img {  position: relative; aspect-ratio: 5 / 3;  background: var(--beige); overflow: hidden;
+  }
+  .news-grid-lp .ncard .img img {  position: absolute; inset: 0;  width: 100%; height: 100%; object-fit: cover;  transition: transform .3s;
+  }
+  .news-grid-lp .ncard:hover .img img {  transform: scale(1.04); }
+  .news-grid-lp .ncard .tag {  position: absolute; top: 16px;  left: 16px;
+  background: #fff; padding: 4px 16px;  font-family: "JetBrains Mono", monospace; font-size: 12px;  letter-spacing: 0.8px; color: var(--ink);  border: 1px solid var(--border);
+  }
+  .news-grid-lp .ncard .body {  padding: 24px 24px; flex: 1;  display: flex; flex-direction: column; }
+  .news-grid-lp .ncard .date {  font-family: "JetBrains Mono", monospace; font-size: 12px;  color: var(--muted); letter-spacing: 0.88px;  display: flex; gap: 16px; align-items: center;
+  }
+  .news-grid-lp .ncard h4 {  margin: 8px 0 0;
+  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700; font-size: 24px;  line-height: 32px;
+  letter-spacing: -0.3px; color: var(--ink);
+  }
+  .news-grid-lp .ncard p {  margin: 8px 0 0; font-size: 16px;  line-height: 24px; color: var(--muted); }
+  .news-grid-lp .ncard .read {  margin-top: auto; padding-top: 16px;  border-top: 1px solid var(--border);
+  font-family: "JetBrains Mono", monospace; font-size: 12px;  letter-spacing: 0.88px; color: var(--cyan-soft);
+  display: flex; justify-content: space-between;
+  }
+  .news-grid-lp .ncard:hover .read {  color: var(--ink); }
+
+  /* ---------- CONTACT (Section 8) ---------- */
+  .section-contact {  position: relative;
+  width: 1920px;
+  background: var(--blue);
+  color: #fff;
+  padding: 120px 120px 120px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  }
+  .contact-h {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 68px;
+  letter-spacing: -1.44px;
+  margin: 24px 0 0;
+  white-space: pre-line;
+  }
+  .contact-grid {  margin-top: 64px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px 32px;
+  max-width: 520px;
+  }
+  .contact-block .lbl {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  color: rgba(255,255,255,0.5);
+  text-transform: none;
+  margin-bottom: 8px;
+  }
+  .contact-block .val {  font-family: "Liberation Sans", "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+  color: #fff;
+  white-space: pre-line;
+  }
+  .form {  align-self: start;
+  }
+  .form-rows {  border-top: 1px solid rgba(255,255,255,0.15);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .form-row {  display: flex; align-items: flex-start;  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .form-row:last-child {  border-bottom: none; }
+  .form-row .lbl {  width: 120px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  color: #fff;
+  padding-top: 4px;
+  }
+  .form-row input,
+  .form-row textarea {  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  resize: none;
+  }
+  .form-row input::placeholder,
+  .form-row textarea::placeholder {  color: rgba(255,255,255,0.5); }
+  .form-foot {  margin-top: 24px;
+  display: flex; align-items: flex-start;  gap: 32px;
+  }
+  .form-foot p {  margin: 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: rgba(255,255,255,0.5);
+  flex: 1;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .footer {  width: 1920px;
+  background: var(--blue-deep);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 32px 120px;
+  display: flex; align-items: center;  gap: 48px;
+  }
+  .footer-c {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.48px;
+  color: rgba(255,255,255,0.6);
+  }
+  .footer-links {  margin-left: auto;
+  display: flex; gap: 32px;
+  }
+  .footer-links a {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  letter-spacing: 0.48px;
+  }
+  .footer-links a:hover {  color: #fff; }
+
+  /* --- Cable hero illustration --- */
+  .hero-illu {  position: absolute;
+  right: 0; top: 80px;  width: 1080px; height: 700px;  pointer-events: none;
+  z-index: 1;
+  }
+</style>
+</head>
+<body>
+  <!-- NAV -->
+      <nav class="nav">
+        <a href="index.html" class="nav-logo">
+          <img src="assets/logo.png" alt="GOC-UZ" />
+        </a>
+        <div class="nav-links">
+          <a href="#about" class="nav-link active">О компании</a>
+          <a href="solutions.html" class="nav-link">Решения</a>
+          <a href="catalog.html" class="nav-link">Каталог</a>
+          <a href="news.html" class="nav-link">Новости</a>
+          <a href="gallery.html" class="nav-link">Галерея</a>
+          <a href="contacts.html" class="nav-link">Контакты</a>
+        </div>
+        <div class="nav-actions">
+          <div class="lang-switch">
+            <button class="active">RU</button>
+            <span class="sep">/</span>
+            <button>UZ</button>
+            <span class="sep">/</span>
+            <button>EN</button>
+          </div>
+          <a class="btn btn-cyan-outline" href="#contact">Позвонить</a>
+          <a class="btn btn-cyan btn-arrow" href="#contact">Заявка</a>
+        </div>
+      </nav>
+<div class="stage-wrap">
+    <div class="stage" id="stage">
+      <div class="page" data-screen-label="01 GOC-UZ Landing">
+<!-- HERO -->
+      <section class="hero" data-screen-label="Hero">
+        <div class="hero-bg"></div>
+        <div class="hero-inner">
+          <h1 class="hero-headline">
+            Инфраструктура<br>
+            связи <span class="muted">нового поколения</span>
+          </h1>
+          <div class="hero-meta">
+            <span class="chip">N°01 — Manifesto</span>
+            <p class="hero-sub">
+              Производство оптического кабеля для телекоммуникаций, энергетики и
+              цифровой инфраструктуры. Ташкент · Сеул · с 2019 года.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-cyan btn-arrow" href="#contact">Получить КП за 1 час</a>
+              <a class="btn" href="#configurator">Подобрать кабель</a>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-label"><span>Capacity · Factory 1</span><span>—</span></div>
+              <div class="stat-value">120 000</div>
+              <div class="stat-sub">км кабеля / год</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label"><span>Capacity · Factory 2</span><span>—</span></div>
+              <div class="stat-value">24 000</div>
+              <div class="stat-sub">км кабеля / год</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label"><span>CORD output</span><span>—</span></div>
+              <div class="stat-value">25 000</div>
+              <div class="stat-sub">штук / месяц</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label"><span>Established</span><span>—</span></div>
+              <div class="stat-value">2019</div>
+              <div class="stat-sub">совместное предприятие</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPANY -->
+      <section class="section-company" id="about" data-screen-label="About">
+        <div class="factory-card">
+          <img src="assets/factory.png" alt="GOC-UZ factory" />
+          <div class="factory-tag">FACTORY · TASHKENT</div>
+        </div>
+        <div class="company-right">
+          <span class="chip">N°02 — О компании</span>
+          <h2 class="company-h">Узбекско-
+корейское
+предприятие.</h2>
+          <p class="company-p">
+            Компания GOC-UZ является совместным предприятием Узбекистана и Южной Кореи,
+            которая была основана 2019 году с целью развития современной кабельной и
+            телекоммуникационной инфраструктуры в Узбекистане. С момента своего основания
+            компания ориентируется на внедрение передовых технологий, соответствие
+            международным стандартам и создание продукции высокого качества.
+          </p>
+          <a href="#" class="read-more">Подробнее »</a>
+
+          <div class="iso-row">
+            <img src="assets/iso-9001.jpg" alt="ISO 9001" />
+            <img src="assets/iso-14001.jpg" alt="ISO 14001" />
+          </div>
+
+          <p class="factory-blurb">Два завода. Пятнадцать производственных площадок.
+Один контур качества.</p>
+          <div class="factory-stats">
+            <div class="factory-stat">
+              <span class="label">Factory N°1 — Tashkent</span>
+              <div class="value">120 000</div>
+              <div class="sub">км/год · Внутренняя установка · 6 площадок</div>
+            </div>
+            <div class="factory-stat">
+              <span class="label">Factory N°2 — Seoul</span>
+              <div class="value">24 000</div>
+              <div class="sub">км/год · Наружная установка · 9 площадок</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MISSION -->
+      <section class="section-mission mission" id="mission" data-screen-label="Mission">
+        <div class="mission-left">
+          <span class="chip">N°02.5 — Миссия</span>
+          <h2 class="mission-h">Надёжная
+основа для
+<span class="accent">будущего.</span></h2>
+          <div class="mission-quote">Mission Statement<strong>GOC-UZ · 2026</strong></div>
+        </div>
+        <div class="mission-body">
+          <p><strong>Миссия GOC-UZ</strong> — обеспечивать надежные, современные и эффективные кабельные решения для ключевых отраслей экономики, способствуя развитию инфраструктуры и внедрению передовых технологий.</p>
+          <p>Компания создает продукцию и решения для широкого спектра направлений — от магистральных телекоммуникационных сетей до объектов промышленности и интеллектуальной городской инфраструктуры.</p>
+
+          <div class="mission-toggle-row">
+            <button class="mission-toggle" type="button" onclick="document.getElementById('mission').classList.toggle('expanded')">
+              <span class="lbl-collapsed">Показать больше</span>
+              <span class="lbl-expanded">Свернуть</span>
+              <span class="icn">↓</span>
+            </button>
+            <span class="mission-toggle-meta">8 направлений · 1 миссия</span>
+          </div>
+
+          <div class="mission-extra">
+            <div class="mission-dirs">
+              <div class="mission-dir"><span class="n">01 / 08</span><span class="arr">↗</span><span class="t">Телекоммуникационные сети и оптическая связь</span></div>
+              <div class="mission-dir"><span class="n">02 / 08</span><span class="arr">↗</span><span class="t">Железнодорожная и транспортная инфраструктура</span></div>
+              <div class="mission-dir"><span class="n">03 / 08</span><span class="arr">↗</span><span class="t">Энергетика и системы электроснабжения</span></div>
+              <div class="mission-dir"><span class="n">04 / 08</span><span class="arr">↗</span><span class="t">Промышленные и производственные объекты</span></div>
+              <div class="mission-dir"><span class="n">05 / 08</span><span class="arr">↗</span><span class="t">Центры обработки данных (Data-центры)</span></div>
+              <div class="mission-dir"><span class="n">06 / 08</span><span class="arr">↗</span><span class="t">Системы безопасности и видеонаблюдения</span></div>
+              <div class="mission-dir"><span class="n">07 / 08</span><span class="arr">↗</span><span class="t">Умные дома и интеллектуальные здания</span></div>
+              <div class="mission-dir"><span class="n">08 / 08</span><span class="arr">↗</span><span class="t">Городская инфраструктура · «умный город»</span></div>
+            </div>
+            <p>Объединяя <strong>качество, инновации и профессиональный подход</strong>, GOC-UZ формирует надежную основу для устойчивого развития, цифровой трансформации и технологического будущего.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPTICS -->
+      <section class="section-optics" data-screen-label="Optics">
+        <div class="optics-head">
+          <div>
+            <span class="chip">N°03 — Применение</span>
+            <h2 class="optics-title">Оптика для
+любой среды.</h2>
+          </div>
+          <p class="optics-p">От городской телеком-инфраструктуры до промышленных объектов в агрессивных средах. Подбираем кабель под параметры среды — не наоборот.</p>
+        </div>
+        <div class="optics-grid">
+          <div class="optics-cell">
+            <div class="top"><span>01 / 06</span><span class="arrow">↗</span></div>
+            <div class="bottom">
+              <h3>Телеком сети</h3>
+              <p>Магистральные линии, FTTx, последняя миля</p>
+            </div>
+          </div>
+          <div class="optics-cell">
+            <div class="top"><span>02 / 06</span><span class="arrow">↗</span></div>
+            <div class="bottom">
+              <h3>Строительные проекты</h3>
+              <p>Коммерческая и жилая застройка</p>
+            </div>
+          </div>
+          <div class="optics-cell">
+            <div class="top"><span>03 / 06</span><span class="arrow">↗</span></div>
+            <div class="bottom">
+              <h3>Дата-центры</h3>
+              <p>Высокоплотные оптические маршруты</p>
+            </div>
+          </div>
+          <div class="optics-cell">
+            <div class="top"><span>04 / 06</span><span class="arrow">↗</span></div>
+            <div class="bottom">
+              <h3>Волоконно-оптический кабель</h3>
+              <p>Для умных домов, автоматизированных комплексов и высокотехнологичных инфраструктур</p>
+            </div>
+          </div>
+          <div class="optics-cell">
+            <div class="top"><span>05 / 06</span><span class="arrow">↗</span></div>
+            <div class="bottom">
+              <h3>Оптический кабель</h3>
+              <p>Для железнодорожной инфраструктуры</p>
+            </div>
+          </div>
+          <div class="optics-cell">
+            <div class="top"><span>06 / 06</span><span class="arrow">↗</span></div>
+            <div class="bottom">
+              <h3>Видеонаблюдение</h3>
+              <p>Периметр, город, промышленность</p>
+            </div>
+          </div>
+        </div>
+        <div class="optics-bottom-pad"></div>
+      </section>
+
+      <!-- SOLUTIONS -->
+      <section class="section-solutions" id="solutions" data-screen-label="Solutions">
+        <div class="sol-head">
+          <div>
+            <span class="chip">N°04 — Готовые решения</span>
+            <h2 class="sol-title">Решения
+под задачи.</h2>
+          </div>
+          <p class="sol-p">Четыре категории, покрывающие 94% запросов клиентов. Для каждой — предопределённые конструкции, сроки, цена.</p>
+        </div>
+
+        <div class="sol-grid">
+          <!-- 01: drop -->
+          <div class="sol-cell light" style="grid-column:1; grid-row:1;">
+            <div class="sol-num">N°01 — Solution</div>
+            <div class="sol-corner"></div>
+            <div class="sol-image"><img src="assets/drop.png" alt=""></div>
+            <div class="text-block">
+              <h3 class="sol-h">Дроп-кабель</h3>
+              <p class="sol-desc">Компактный drop-кабель до абонента.
+Быстрая разделка, низкая масса на
+километр.</p>
+            </div>
+          </div>
+          <!-- 02: aerial -->
+          <div class="sol-cell dark" style="grid-column:2; grid-row:1;">
+            <div class="sol-num">N°02 — Solution</div>
+            <div class="sol-corner"></div>
+            <div class="sol-image"><img src="assets/aerial.png" alt=""></div>
+            <div class="text-block">
+              <h3 class="sol-h" style="font-size:48px; line-height:1;">Воздушный
+одномодовый
+кабель</h3>
+              <p class="sol-desc">Дальнобойная одномодовая оптика —
+защищённая, маслостойкая, пригодная для
+траншеи и подвеса.</p>
+            </div>
+          </div>
+          <!-- 03: indoor -->
+          <div class="sol-cell light" style="grid-column:1; grid-row:2;">
+            <div class="sol-num">N°03 — Solution</div>
+            <div class="sol-corner"></div>
+            <div class="sol-image" style="width:50%;"><img src="assets/indoor.png" alt=""></div>
+            <div class="text-block">
+              <h3 class="sol-h">Внутренние
+сети</h3>
+              <p class="sol-desc">LSZH-оболочка для монтажа в зданиях.
+Пассивные огнестойкие исполнения CORD.</p>
+            </div>
+          </div>
+          <!-- 04: industrial -->
+          <div class="sol-cell beige" style="grid-column:2; grid-row:2;">
+            <div class="sol-num">N°04 — Solution</div>
+            <div class="sol-corner"></div>
+            <div class="sol-image" style="width:50%;"><img src="assets/industrial.png" alt=""></div>
+            <div class="text-block">
+              <h3 class="sol-h">Промышленные
+объекты</h3>
+              <p class="sol-desc">Армированная конструкция для агрессивных
+сред, вибрации и механических нагрузок.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONFIGURATOR -->
+      <section class="section-configurator" id="configurator" data-screen-label="Configurator">
+        <div class="config-left">
+          <span class="chip chip-white">N°05 — Конфигуратор</span>
+          <h2 class="config-h">Подберите
+кабель под
+ваш проект.</h2>
+          <p class="config-p">Три параметра — и вы получите артикул, конструкцию и цену. Без звонка менеджеру.</p>
+          <div class="config-or">Или</div>
+          <p class="config-or-text">отправьте нам <a href="#contact">ТЗ</a> — подберём вручную, ответ за 1 час.</p>
+        </div>
+        <div>
+          <div class="config-form">
+            <div class="config-row">
+              <span class="field-label">01 Тип проекта</span>
+              <select><option>Выберите применение</option><option>Магистральные сети</option><option>FTTH</option><option>Внутренние сети</option><option>Промышленные объекты</option></select>
+              <span class="caret"></span>
+            </div>
+            <div class="config-row">
+              <span class="field-label">02 Условия</span>
+              <select><option>Условия прокладки</option><option>Подвес</option><option>Траншея</option><option>В здании</option></select>
+              <span class="caret"></span>
+            </div>
+            <div class="config-row">
+              <span class="field-label">03 Длина, м</span>
+              <input type="text" placeholder="напр. 12 000" />
+              <span class="unit">M</span>
+            </div>
+          </div>
+          <div class="config-footer">
+            <span class="estimate-label">ESTIMATE ·</span>
+            <span class="estimate-value">—</span>
+            <button class="btn btn-cyan btn-arrow">Показать решение</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATALOG -->
+      <section class="section-catalog" data-screen-label="Catalog">
+        <div class="cat-head">
+          <div>
+            <span class="chip">N°06 — Каталог</span>
+            <h2 class="cat-title">Каталог
+продукции.</h2>
+          </div>
+          <p class="cat-p">128 SKU. Если нужного артикула нет — произведём под заказ за 10–14 дней.</p>
+        </div>
+
+        <div class="cat-tabs">
+          <button class="cat-tab active">Все продукты <span class="count">128</span></button>
+          <button class="cat-tab">Магистральные сети <span class="count">36</span></button>
+          <button class="cat-tab">FTTH/Last mile <span class="count">21</span></button>
+          <button class="cat-tab">Самонесущие <span class="count">18</span></button>
+          <button class="cat-tab">Спец. применения <span class="count">11</span></button>
+        </div>
+
+        <div class="cat-grid">
+          <!-- card 1 -->
+          <div class="cat-card">
+            <div class="img"><img src="assets/aerial.png" alt=""><span class="sku">SKU · OM-024</span></div>
+            <div class="info"><h4>Aerial Cable</h4><div class="sub">2–144 волокон · Self-supporting</div></div>
+            <div class="more">Подробнее ↗</div>
+          </div>
+          <!-- card 2 -->
+          <div class="cat-card">
+            <div class="img"><img src="assets/indoor.png" alt=""><span class="sku">SKU · OM-118</span></div>
+            <div class="info"><h4>Patchcord</h4><div class="sub">Armored · до 288 волокон</div></div>
+            <div class="more">Подробнее ↗</div>
+          </div>
+          <!-- card 3 -->
+          <div class="cat-card">
+            <div class="img"><img src="assets/drop.png" alt=""><span class="sku">SKU · OM-033</span></div>
+            <div class="info"><h4>ADSS Aramid</h4><div class="sub">Flat · 1–12 волокон · FTTH</div></div>
+            <div class="more">Подробнее ↗</div>
+          </div>
+          <!-- card 4 -->
+          <div class="cat-card">
+            <div class="img"><img src="assets/aerial.png" alt=""><span class="sku">SKU · OM-206</span></div>
+            <div class="info"><h4>Drop cable</h4><div class="sub">Double-jacketed · 48–432 волокон</div></div>
+            <div class="more">Подробнее ↗</div>
+          </div>
+          <!-- card 5 -->
+          <div class="cat-card">
+            <div class="img"><img src="assets/industrial.png" alt=""><span class="sku">SKU · OM-041</span></div>
+            <div class="info"><h4>Многомодульный грунтовый</h4><div class="sub">Огнестойкий · 2–24 волокон</div></div>
+            <div class="more">Подробнее ↗</div>
+          </div>
+          <!-- card 6 -->
+          <div class="cat-card">
+            <div class="img"><img src="assets/drop.png" alt=""><span class="sku">SKU · OM-309</span></div>
+            <div class="info"><h4>ADSS</h4><div class="sub">Diel. · Span до 1200m</div></div>
+            <div class="more">Подробнее ↗</div>
+          </div>
+          <!-- card 7 -->
+          <div class="cat-card">
+            <div class="img"><img src="assets/indoor.png" alt=""><span class="sku">SKU · OM-055</span></div>
+            <div class="info"><h4>Indoor Riser</h4><div class="sub">Универсальный · 4–96 волокон</div></div>
+            <div class="more">Подробнее ↗</div>
+          </div>
+          <!-- card 8 -->
+          <div class="cat-card">
+            <div class="img"><img src="assets/aerial.png" alt=""><span class="sku">SKU · OM-412</span></div>
+            <div class="info"><h4>Воздушный многомодульный</h4><div class="sub">Грозозащитный трос · 24–96</div></div>
+            <div class="more">Подробнее ↗</div>
+          </div>
+        </div>
+
+        <div class="cat-cta">
+          <a class="btn btn-arrow" href="catalog.html">Смотреть весь каталог (128)</a>
+        </div>
+      </section>
+
+      <!-- WHY -->
+      <section class="section-why" data-screen-label="Why">
+        <div class="why-head">
+          <div>
+            <span class="chip">N°07 — Почему GOC-UZ</span>
+            <h2 class="why-title">Четыре причины,
+по которым нас
+выбирают.</h2>
+          </div>
+        </div>
+        <div class="why-grid">
+          <div class="why-cell">
+            <span class="num">01 / 04</span>
+            <h3>Собственное производство</h3>
+            <p>Два завода. 15 производственных площадок. Полный цикл от преформы до готового кабеля.</p>
+          </div>
+          <div class="why-cell">
+            <span class="num">02 / 04</span>
+            <h3>Быстрая логистика</h3>
+            <p>КП за 1 час. Отгрузка со склада в Ташкенте и Сеуле. Доставка по СНГ и ЦА.</p>
+          </div>
+          <div class="why-cell">
+            <span class="num">03 / 04</span>
+            <h3>Гибкость под задачи</h3>
+            <p>Небольшие партии, нестандартные длины, индивидуальная маркировка и оболочка.</p>
+          </div>
+          <div class="why-cell">
+            <span class="num">04 / 04</span>
+            <h3>Контроль качества</h3>
+            <p>OTDR-тестирование каждой барабанной катушки. ISO 9001, IEC 60794, ГОСТ Р.</p>
+          </div>
+        </div>
+
+        <div class="why-trust">
+          <div class="why-trust-label">Нам доверяют</div>
+          <div class="why-trust-row">
+            <div class="trust-logo">GM <small>Uzbekistan</small></div>
+            <div class="trust-logo">GM <small>Uzbekistan</small></div>
+            <div class="trust-logo">GM <small>Uzbekistan</small></div>
+            <div class="trust-logo">GM <small>Uzbekistan</small></div>
+            <div class="trust-logo">GM <small>Uzbekistan</small></div>
+            <div class="trust-logo">GM <small>Uzbekistan</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEWS -->
+      <section class="section-news" id="news" data-screen-label="News">
+        <div class="news-head">
+          <div>
+            <span class="chip">N°07.5 — Новости</span>
+            <h2 class="news-h">Что нового
+<span class="m">в производстве.</span></h2>
+          </div>
+          <p class="news-lead">Запуски, отгрузки, лабораторные заметки и сертификации. Обновляется еженедельно — без пресс-релизного шума.</p>
+          <a href="news.html" class="news-all">Все новости ↗</a>
+        </div>
+        <div class="news-grid-lp">
+          <a class="ncard" href="news-detail.html">
+            <div class="img"><img src="assets/industrial.png" alt=""><span class="tag">Партнёрства</span></div>
+            <div class="body">
+              <div class="date"><span>06 февраля 2026</span><span>·</span><span>5 мин</span></div>
+              <h4>Соглашение с Узбекэнерго на OPGW для 4 областей</h4>
+              <p>Рамочное соглашение на поставку 580 км грозозащитного троса до конца 2027 года.</p>
+              <div class="read"><span>Читать ↗</span><span>EN · RU</span></div>
+            </div>
+          </a>
+          <a class="ncard" href="news-detail.html">
+            <div class="img"><img src="assets/aerial.png" alt=""><span class="tag">Проекты</span></div>
+            <div class="body">
+              <div class="date"><span>28 января 2026</span><span>·</span><span>4 мин</span></div>
+              <h4>ВОЛС месторождения «Кокдумалак»: 86 км сдано</h4>
+              <p>Условия: −40 до +90 °C, FIRE-R, защита от грызунов. Все катушки прошли OTDR.</p>
+              <div class="read"><span>Читать ↗</span><span>RU</span></div>
+            </div>
+          </a>
+          <a class="ncard" href="news-detail.html">
+            <div class="img"><img src="assets/indoor.png" alt=""><span class="tag">Технологии</span></div>
+            <div class="body">
+              <div class="date"><span>14 января 2026</span><span>·</span><span>11 мин</span></div>
+              <h4>Lab notes: bend-loss G.657.A2 vs A1 в реальных монтажах</h4>
+              <p>Замеры на 320 узлах FTTH-разводки. Делимся протоколом и сырыми данными OTDR.</p>
+              <div class="read"><span>Читать ↗</span><span>EN · RU</span></div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section-contact" id="contact" data-screen-label="Contact">
+        <div>
+          <span class="chip chip-faint">N°08 — Связаться</span>
+          <h2 class="contact-h">Оставьте
+заявку.
+Ответим за 1 час.</h2>
+
+          <div class="contact-grid">
+            <div class="contact-block">
+              <div class="lbl">Телефон</div>
+              <div class="val">+998 55 151 77 77</div>
+            </div>
+            <div class="contact-block">
+              <div class="lbl">Отдел продаж</div>
+              <div class="val">+998 99 115 90 03</div>
+            </div>
+            <div class="contact-block">
+              <div class="lbl">Ташкент</div>
+              <div class="val">ул. Мустакилик, 1
+100000, Республика Узбекистан</div>
+            </div>
+            <div class="contact-block">
+              <div class="lbl">Сеул</div>
+              <div class="val">MSGOC HQ
+Yeongdeungpo-gu, Seoul</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form">
+          <div class="form-rows">
+            <div class="form-row">
+              <span class="lbl">Имя</span>
+              <input type="text" placeholder="Как к вам обращаться" />
+            </div>
+            <div class="form-row">
+              <span class="lbl">Телефон</span>
+              <input type="text" placeholder="+998 __ ___ __ __" />
+            </div>
+            <div class="form-row">
+              <span class="lbl">Комментарий</span>
+              <textarea rows="3" placeholder="Коротко опишите проект"></textarea>
+            </div>
+          </div>
+          <div class="form-foot">
+            <p>Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных.</p>
+            <button class="btn btn-cyan btn-arrow">Отправить заявку</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <span class="footer-c">© 2019–2026 GOC-UZ · Joint Venture MSGOC × Uzbektelecom</span>
+        <div class="footer-links">
+          <a href="#">Политика</a>
+          <a href="#">Условия</a>
+          <a href="#">Сертификаты</a>
+          <a href="#">Designed by Webline</a>
+        </div>
+      </footer>
+
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Scale the 1920px stage to viewport width
+  (function() {
+    const stage = document.getElementById("stage");
+    const wrap = document.querySelector(".stage-wrap");
+    function fit() {
+      const w = window.innerWidth;
+      const scale = Math.min(1, w / 1920);
+      stage.style.transform = "scale(" + scale + ")";
+      stage.style.width = "1920px";
+      // Set wrap height so scrollbar is correct
+      const rect = stage.getBoundingClientRect();
+      // Use a sentinel: measure unscaled height by temporarily resetting
+      stage.style.transform = "scale(1)";
+      const fullHeight = stage.offsetHeight;
+      stage.style.transform = "scale(" + scale + ")";
+      wrap.style.height = (fullHeight * scale) + "px";
+    }
+    fit();
+    window.addEventListener("resize", fit);
+  })();
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="hero-tweaks.jsx"></script>
+
+</body>
+</html>

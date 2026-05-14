@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<title>Aerial Cable ADSS · OM-024 · GOC-UZ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@400;500;600;700;800;900&family=Manrope:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* ---------- BREADCRUMB ---------- */
+  .breadcrumb-row {  padding: 32px 120px 0;
+  background: var(--offwhite);
+  }
+  .breadcrumb {  display: flex; gap: 14px;  align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.88px;
+  color: var(--muted);
+  }
+  .breadcrumb a {  color: var(--muted); text-decoration: none; }
+  .breadcrumb a:hover {  color: var(--ink); }
+  .breadcrumb .sep {  color: var(--cyan); }
+  .breadcrumb .current {  color: var(--ink); }
+
+  /* ---------- HERO ---------- */
+  .prod-hero {  padding: 48px 120px 80px;
+  display: grid;
+  grid-template-columns: 920px 1fr;
+  gap: 80px;
+  background: var(--offwhite);
+  }
+  .gallery {  border: 1px solid var(--border);
+  background: var(--beige);
+  position: relative;
+  }
+  .gallery .main {  aspect-ratio: 1 / 1;
+  position: relative;
+  overflow: hidden;
+  }
+  .gallery .main img {  position: absolute; inset: 0;  width: 100%; height: 100%;  object-fit: cover;
+  }
+  .gallery .meta {  position: absolute; top: 24px;  left: 24px;
+  display: flex; gap: 12px;  align-items: center;
+  }
+  .gallery .meta .sku {  height: 28px; padding: 0 12px;  background: #fff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.88px;
+  color: var(--ink);
+  display: flex; align-items: center;  border: 1px solid var(--border);
+  }
+  .gallery .meta .badge {  height: 28px; padding: 0 12px;  background: var(--cyan);
+  color: var(--ink);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.88px;
+  display: flex; align-items: center;  font-weight: 500;
+  }
+  .gallery .controls {  position: absolute; bottom: 24px;  right: 24px;
+  display: flex; gap: 8px;
+  }
+  .gallery .controls button {  width: 44px; height: 44px;  border-radius: 100px;
+  border: 1px solid var(--ink);
+  background: #fff;
+  cursor: pointer;
+  display: flex; align-items: center;  justify-content: center;
+  }
+  .gallery .controls button:hover {  background: var(--ink); color: #fff; }
+  .gallery .controls button:hover svg {  stroke: #fff; }
+  .gallery .controls svg {  stroke: var(--ink); }
+
+  .thumbs {  display: flex; gap: 1px;  background: var(--border);
+  border-top: 1px solid var(--border);
+  }
+  .thumb {  background: var(--beige);
+  aspect-ratio: 1 / 1;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  }
+  .thumb.active {  border-color: var(--cyan); }
+  .thumb img {  position: absolute; inset: 0;  width: 100%; height: 100%;  object-fit: cover;
+  }
+
+  /* ---------- PRODUCT INFO ---------- */
+  .prod-info {  padding-top: 8px; }
+  .prod-info .chip {  margin-bottom: 16px; }
+  .prod-h1 {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 56px;
+  letter-spacing: -1.12px;
+  color: var(--ink);
+  margin: 0;
+  }
+  .prod-sub {  margin-top: 16px;
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--ink-2);
+  }
+
+  .key-specs {  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  }
+  .ks {  background: #fff;
+  padding: 16px 24px;
+  }
+  .ks .lbl {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  }
+  .ks .val {  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+  }
+  .ks .val .unit {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 4px;
+  letter-spacing: 0.5px;
+  font-weight: 400;
+  }
+
+  .price-row {  margin-top: 32px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  display: flex; align-items: baseline;  gap: 16px;
+  }
+  .price-from {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  color: var(--muted);
+  }
+  .price-val {  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--ink);
+  }
+  .price-unit {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  }
+  .price-stock {  margin-left: auto;
+  display: flex; align-items: center;  gap: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink);
+  letter-spacing: 0.88px;
+  }
+  .price-stock .dot {  width: 8px; height: 8px;  background: var(--cyan);
+  border-radius: 100px;
+  box-shadow: 0 0 0 4px rgba(0,214,214,0.18);
+  }
+
+  .qty-row {  margin-top: 24px;
+  display: flex; align-items: center;  gap: 8px;
+  }
+  .qty-label {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  color: var(--muted);
+  }
+  .qty-input {  display: flex; align-items: center;  border: 1px solid var(--ink);
+  background: #fff;
+  }
+  .qty-input button {  width: 44px; height: 44px;  border: none; background: transparent;  cursor: pointer;
+  font-size: 16px;
+  color: var(--ink);
+  }
+  .qty-input input {  width: 88px; height: 44px;  border: none; outline: none;  text-align: center;
+  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  background: transparent;
+  }
+  .qty-unit {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.88px;
+  }
+  .ctas {  margin-top: 24px;
+  display: flex; gap: 8px;
+  }
+  .ctas .btn {  flex: 1; }
+  .info-small {  margin-top: 24px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 24px;
+  }
+  .info-small div {  flex: 1;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+  }
+  .info-small strong {  color: var(--ink);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 4px;
+  }
+
+  /* ---------- TABS ---------- */
+  .tabs-row {  padding: 0 120px;
+  background: var(--offwhite);
+  border-top: 1px solid var(--cyan);
+  border-bottom: 1px solid var(--cyan);
+  position: sticky; top: 80px;  z-index: 50;
+  }
+  .tabs {  display: flex; gap: 0;
+  }
+  .tab {  padding: 24px 32px 24px 0;
+  margin-right: 32px;
+  font-family: "Liberation Sans", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--muted);
+  background: none; border: none;  cursor: pointer;
+  position: relative;
+  letter-spacing: -0.07px;
+  }
+  .tab .num {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 8px;
+  letter-spacing: 0.4px;
+  }
+  .tab.active {  color: var(--ink); }
+  .tab.active::after {  content: "";
+  position: absolute;
+  left: 0; right: 32px;  bottom: -1px;
+  height: 2px;
+  background: var(--ink);
+  }
+
+  /* ---------- DETAIL SECTIONS ---------- */
+  .detail {  padding: 80px 120px;
+  }
+  .section-head {  display: grid; grid-template-columns: 320px 1fr;  gap: 48px;
+  align-items: start;
+  margin-bottom: 32px;
+  }
+  .section-num {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.32px;
+  color: var(--muted);
+  }
+  .section-title {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 48px;
+  letter-spacing: -0.96px;
+  color: var(--ink);
+  margin: 8px 0 0;
+  }
+
+  .desc-grid {  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 48px;
+  }
+  .desc-body p {  font-size: 16px;
+  line-height: 28px;
+  color: var(--ink-2);
+  margin: 0 0 16px;
+  max-width: 880px;
+  }
+  .desc-body p:first-child::first-letter {  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 64px;
+  line-height: 56px;
+  float: left;
+  margin: 4px 16px 0 0;
+  color: var(--ink);
+  }
+  .desc-body .highlights {  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  }
+  .desc-body .hl {  background: #fff;
+  padding: 24px;
+  }
+  .desc-body .hl .n {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--cyan);
+  letter-spacing: 0.88px;
+  }
+  .desc-body .hl h4 {  margin: 8px 0 4px;
+  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 24px;
+  letter-spacing: -0.22px;
+  color: var(--ink);
+  }
+  .desc-body .hl p {  margin: 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--muted);
+  }
+
+  /* ---------- SPEC TABLE ---------- */
+  .spec-section {  background: #fff;
+  padding: 80px 120px;
+  border-top: 1px solid var(--border);
+  }
+  .spec-grid {  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 48px;
+  }
+  .spec-table {  border-top: 1px solid var(--ink);
+  }
+  .spec-table .group {  border-bottom: 1px solid var(--border);
+  padding: 24px 0;
+  }
+  .spec-table .group-title {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.32px;
+  color: var(--cyan-soft);
+  margin-bottom: 16px;
+  }
+  .spec-row {  display: grid;
+  grid-template-columns: 280px 1fr auto;
+  gap: 24px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--border);
+  align-items: baseline;
+  }
+  .spec-row:last-child {  border-bottom: none; }
+  .spec-row .k {  font-size: 12px;
+  color: var(--muted);
+  }
+  .spec-row .v {  font-family: "Liberation Sans", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  letter-spacing: -0.2px;
+  }
+  .spec-row .u {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  }
+
+  /* ---------- CONSTRUCTION DIAGRAM ---------- */
+  .construct {  background: var(--beige);
+  padding: 80px 120px;
+  }
+  .construct-grid {  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 48px;
+  }
+  .diagram-wrap {  background: #fff;
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  }
+  .diagram-svg {  padding: 32px;
+  display: flex; align-items: center;  justify-content: center;
+  border-right: 1px solid var(--border);
+  }
+  .layer-list {  padding: 32px;
+  }
+  .layer-list h4 {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  color: var(--muted);
+  margin: 0 0 16px;
+  }
+  .layer {  display: flex; align-items: flex-start;  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  }
+  .layer:last-child {  border-bottom: none; }
+  .layer-num {  width: 28px; height: 28px;  border-radius: 100px;
+  background: var(--ink);
+  color: #fff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  display: flex; align-items: center;  justify-content: center;
+  flex: none;
+  }
+  .layer-info {  flex: 1;
+  }
+  .layer-info .name {  font-family: "Liberation Sans", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--ink);
+  }
+  .layer-info .desc {  font-size: 12px;
+  color: var(--muted);
+  margin-top: 0px;
+  line-height: 1.4;
+  }
+
+  /* ---------- APPLICATIONS ---------- */
+  .apps {  padding: 80px 120px;
+  }
+  .apps-grid {  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0px;
+  background: var(--cyan);
+  border: 1px solid var(--cyan);
+  }
+  .app-card {  background: #fff;
+  padding: 24px;
+  min-height: 240px;
+  display: flex; flex-direction: column;
+  }
+  .app-card .num {  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.88px;
+  color: var(--cyan);
+  }
+  .app-card .name {  margin-top: auto;
+  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 24px;
+  color: var(--ink);
+  letter-spacing: -0.22px;
+  margin-bottom: 8px;
+  }
+  .app-card p {  margin: 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--muted);
+  }
+
+  /* ---------- DOCUMENTS ---------- */
+  .docs {  padding: 80px 120px;
+  background: var(--ink);
+  color: #fff;
+  }
+  .docs .section-title {  color: #fff; }
+  .docs .section-num {  color: rgba(255,255,255,0.6); }
+  .docs-grid {  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.1);
+  }
+  .doc {  background: var(--ink);
+  padding: 24px;
+  display: flex; flex-direction: column;  cursor: pointer;
+  text-decoration: none;
+  color: #fff;
+  min-height: 200px;
+  transition: background .15s;
+  }
+  .doc:hover {  background: rgb(28,28,28); }
+  .doc .type {  display: inline-flex; align-items: center;  gap: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.88px;
+  color: var(--cyan);
+  }
+  .doc h4 {  margin: 16px 0 8px;
+  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 24px;
+  letter-spacing: -0.22px;
+  color: #fff;
+  }
+  .doc .meta {  margin-top: auto;
+  display: flex; justify-content: space-between;  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.5px;
+  }
+  .doc .arrow {  font-size: 16px;
+  color: var(--cyan);
+  }
+
+  /* ---------- RELATED ---------- */
+  .related {  padding: 80px 120px 120px;
+  }
+  .related-grid {  background: var(--cyan);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0px;
+  border: 1px solid var(--cyan);
+  }
+  .rcard {  background: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  }
+  .rcard .img {  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--beige);
+  overflow: hidden;
+  }
+  .rcard .img img {  position: absolute; inset: 0;  width: 100%; height: 100%;  object-fit: cover;
+  transition: transform .3s;
+  }
+  .rcard:hover .img img {  transform: scale(1.04); }
+  .rcard .sku {  position: absolute; top: 14px;  left: 14px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  }
+  .rcard .info {  padding: 16px 16px 0; }
+  .rcard h4 {  margin: 0 0 4px;
+  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  letter-spacing: -0.2px;
+  }
+  .rcard .sub {  font-size: 12px; color: var(--muted);  line-height: 20px;
+  }
+  .rcard .more {  margin: 16px 16px 16px;
+  height: 36px;
+  border: 1px solid var(--cyan);
+  display: flex; align-items: center;  justify-content: space-between;
+  padding: 0 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--cyan-soft);
+  letter-spacing: 0.88px;
+  }
+  .rcard .more .price {  color: var(--ink); font-weight: 600; }
+
+  /* ---------- CTA BAND ---------- */
+  .cta-band {  background: var(--blue);
+  color: #fff;
+  padding: 64px 120px;
+  display: flex; align-items: center;  gap: 48px;
+  }
+  .cta-band h3 {  font-family: "Liberation Sans", "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 44px;
+  letter-spacing: -0.8px;
+  margin: 0;
+  color: #fff;
+  flex: 1;
+  }
+  .cta-band p {  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: rgba(255,255,255,0.85);
+  max-width: 380px;
+  }
+  .cta-band .actions {  display: flex; gap: 8px; }
+  .cta-band .btn {  background: var(--cyan); color: var(--ink);  border-color: var(--cyan); }
+  .cta-band .btn.outline {  background: transparent; color: #fff;  border-color: rgba(255,255,255,0.4); }
+  .cta-band .btn.outline:hover {  background: #fff; color: var(--blue); }
+</style>
+</head>
+<body>
+<nav class="nav">
+    <a href="index.html" class="nav-logo">
+          <img src="assets/logo.png" alt="GOC-UZ" />
+        </a>
+    <div class="nav-links">
+      <a href="index.html#about" class="nav-link">О компании</a>
+      <a href="index.html#solutions" class="nav-link">Решения</a>
+      <a href="catalog.html" class="nav-link active">Каталог</a>
+      <a href="#" class="nav-link">Новости</a>
+      <a href="#" class="nav-link">Галерея</a>
+      <a href="index.html#contact" class="nav-link">Контакты</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-switch">
+        <button class="active">RU</button><span class="sep">/</span>
+        <button>UZ</button><span class="sep">/</span>
+        <button>EN</button>
+      </div>
+      <a class="btn btn-cyan-outline" href="#">Позвонить</a>
+      <a class="btn btn-cyan btn-arrow" href="index.html#contact">Заявка</a>
+    </div>
+  </nav>
+<div class="stage-wrap">
+<div class="stage" id="stage">
+<div class="page" data-screen-label="01 Product Detail">
+
+  <!-- NAV -->
+<!-- BREADCRUMB -->
+  <div class="breadcrumb-row">
+    <div class="breadcrumb">
+      <a href="index.html">Главная</a>
+      <span class="sep">/</span>
+      <a href="catalog.html">Каталог</a>
+      <span class="sep">/</span>
+      <a href="catalog.html">Самонесущие (ADSS)</a>
+      <span class="sep">/</span>
+      <span class="current">Aerial Cable ADSS · OM-024</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="prod-hero">
+    <div class="gallery">
+      <div class="main">
+        <img src="assets/aerial.png" alt="Aerial Cable ADSS">
+        <div class="meta">
+          <span class="sku">SKU · OM-024</span>
+          <span class="badge">NEW · 2026</span>
+        </div>
+        <div class="controls">
+          <button title="prev">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button title="next">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="thumbs">
+        <div class="thumb active"><img src="assets/aerial.png" alt=""></div>
+        <div class="thumb"><img src="assets/drop.png" alt=""></div>
+        <div class="thumb"><img src="assets/indoor.png" alt=""></div>
+        <div class="thumb"><img src="assets/industrial.png" alt=""></div>
+        <div class="thumb"><img src="assets/factory.png" alt=""></div>
+      </div>
+    </div>
+
+    <div class="prod-info">
+      <span class="chip">N°024 · Самонесущие (ADSS) · Self-supporting</span>
+      <h1 class="prod-h1">Aerial Cable ADSS</h1>
+      <p class="prod-sub">Самонесущий диэлектрический кабель для воздушной подвески. Конструкция с центральным силовым элементом из стеклопластика и арамидной обмоткой выдерживает пролёт до 200 m без подвесного троса.</p>
+
+      <div class="key-specs">
+        <div class="ks">
+          <div class="lbl">Волокон</div>
+          <div class="val">2 – 144 <span class="unit">шт.</span></div>
+        </div>
+        <div class="ks">
+          <div class="lbl">Стандарт волокна</div>
+          <div class="val">G.652.D <span class="unit">SM</span></div>
+        </div>
+        <div class="ks">
+          <div class="lbl">Внешний диаметр</div>
+          <div class="val">12.4 <span class="unit">мм</span></div>
+        </div>
+        <div class="ks">
+          <div class="lbl">Масса</div>
+          <div class="val">142 <span class="unit">кг / км</span></div>
+        </div>
+        <div class="ks">
+          <div class="lbl">Пролёт</div>
+          <div class="val">до 200 <span class="unit">m</span></div>
+        </div>
+        <div class="ks">
+          <div class="lbl">Темп. эксплуатации</div>
+          <div class="val">−40 … +70 <span class="unit">°C</span></div>
+        </div>
+      </div>
+
+      <div class="price-row">
+        <span class="price-from">от</span>
+        <span class="price-val">$ 480</span>
+        <span class="price-unit">/ км · без НДС</span>
+        <div class="price-stock"><span class="dot"></span> На складе · 18 200 m</div>
+      </div>
+
+      <div class="qty-row">
+        <span class="qty-label">Длина</span>
+        <div class="qty-input">
+          <button>−</button>
+          <input value="2 000">
+          <button>+</button>
+        </div>
+        <span class="qty-unit">метров</span>
+      </div>
+
+      <div class="ctas">
+        <a class="btn btn-cyan btn-arrow" href="#">Получить КП за 1 час</a>
+        <a class="btn" href="#">Скачать datasheet</a>
+      </div>
+
+      <div class="info-small">
+        <div>
+          <strong>Срок производства</strong>
+          10–14 рабочих дней при отсутствии на складе
+        </div>
+        <div>
+          <strong>Отгрузка</strong>
+          Ташкент · Сеул · доставка по СНГ и ЦА
+        </div>
+        <div>
+          <strong>Гарантия</strong>
+          24 месяца · OTDR-тест каждой катушки
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABS -->
+  <div class="tabs-row">
+    <div class="tabs">
+      <button class="tab active">Описание <span class="num">01</span></button>
+      <button class="tab">Характеристики <span class="num">02</span></button>
+      <button class="tab">Конструкция <span class="num">03</span></button>
+      <button class="tab">Применение <span class="num">04</span></button>
+      <button class="tab">Документы <span class="num">05</span></button>
+      <button class="tab">Похожие <span class="num">06</span></button>
+    </div>
+  </div>
+
+  <!-- DESCRIPTION -->
+  <section class="detail">
+    <div class="section-head">
+      <div>
+        <div class="section-num">N°01 — Описание</div>
+        <h2 class="section-title">О кабеле.</h2>
+      </div>
+    </div>
+    <div class="desc-grid">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.1px; color: var(--muted); line-height: 1.8;">
+        <div style="color: var(--ink); margin-bottom: 12px;">Назначение</div>
+        Воздушная подвеска · линии связи общего пользования · ВОЛС операторов · корпоративные ВОЛС · сельские последняя миля
+        <div style="color: var(--ink); margin: 24px 0 12px;">Условия эксплуатации</div>
+        Открытая атмосфера · УФ-стабилизированная оболочка PE · работа при гололёде и ветровых нагрузках
+      </div>
+      <div class="desc-body">
+        <p>ADSS (All-Dielectric Self-Supporting) — полностью диэлектрический самонесущий оптический кабель, рассчитанный на подвес между опорами ЛЭП и контактной сети. Конструкция исключает применение металлических элементов: и сердечник, и силовая броня выполнены из стеклопластика и арамидных нитей соответственно.</p>
+        <p>Кабель GOC-UZ OM-024 поставляется в исполнениях от 2 до 144 волокон G.652.D / G.657.A2. Центральный диэлектрический силовой элемент, гелезаполненные модули с волокнами, водоблокирующая лента, арамидная обмотка и наружная UV-стойкая оболочка PE обеспечивают эксплуатацию в пролётах до 200 метров при максимальном растягивающем усилии 6 кН.</p>
+        <p>Производство OM-024 выполняется на Factory N°1 в Ташкенте по технологии вакуумной экструзии. Каждая барабанная катушка проходит OTDR-тестирование на длинах волн 1310 и 1550 нм с автоматическим формированием паспорта качества. Кабель сертифицирован по ISO 9001, IEC 60794-4, ГОСТ Р 52266.</p>
+
+        <div class="highlights">
+          <div class="hl">
+            <div class="n">01 / 04</div>
+            <h4>Полностью диэлектрик</h4>
+            <p>Безопасно для линий 6–500 kV, не требует заземления и грозозащиты.</p>
+          </div>
+          <div class="hl">
+            <div class="n">02 / 04</div>
+            <h4>Пролёт до 200 m</h4>
+            <p>Арамидная силовая обмотка выдерживает 6 kN при 1 % удлинения.</p>
+          </div>
+          <div class="hl">
+            <div class="n">03 / 04</div>
+            <h4>UV-стойкая оболочка</h4>
+            <p>HDPE с углеродной сажей. Расчётный ресурс 30 лет на открытом солнце.</p>
+          </div>
+          <div class="hl">
+            <div class="n">04 / 04</div>
+            <h4>OTDR-паспорт</h4>
+            <p>Тестирование на 1310 / 1550 nm каждой катушки. Затухание ≤ 0.20 dB/km.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEC TABLE -->
+  <section class="spec-section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">N°02 — Характеристики</div>
+        <h2 class="section-title">Технические
+параметры.</h2>
+      </div>
+    </div>
+    <div class="spec-grid">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.1px; color: var(--muted); line-height: 1.8;">
+        <div style="color: var(--ink); margin-bottom: 12px;">Версия документа</div>
+        Datasheet rev. 2026.02<br>
+        от 12 марта 2026
+        <div style="color: var(--ink); margin: 24px 0 12px;">Соответствие</div>
+        ISO 9001 · ISO 14001<br>
+        IEC 60794-4 · IEC 60794-1-2<br>
+        ГОСТ Р 52266
+        <div style="color: var(--ink); margin: 24px 0 12px;">Производство</div>
+        Factory N°1 · Tashkent<br>
+        Линия № A-3 · вакуумная экструзия
+      </div>
+
+      <div class="spec-table">
+        <div class="group">
+          <div class="group-title">01 · Оптические параметры</div>
+          <div class="spec-row"><span class="k">Тип волокна</span><span class="v">ITU-T G.652.D / G.657.A2</span><span class="u">SM</span></div>
+          <div class="spec-row"><span class="k">Затухание · 1310 нм</span><span class="v">≤ 0.35</span><span class="u">dB / km</span></div>
+          <div class="spec-row"><span class="k">Затухание · 1550 нм</span><span class="v">≤ 0.21</span><span class="u">dB / km</span></div>
+          <div class="spec-row"><span class="k">Хроматическая дисперсия · 1550 нм</span><span class="v">≤ 18.0</span><span class="u">ps / (nm·km)</span></div>
+          <div class="spec-row"><span class="k">PMD · максимум</span><span class="v">≤ 0.2</span><span class="u">ps / √km</span></div>
+        </div>
+        <div class="group">
+          <div class="group-title">02 · Конструкция</div>
+          <div class="spec-row"><span class="k">Количество волокон</span><span class="v">2 / 4 / 8 / 12 / 24 / 48 / 72 / 96 / 144</span><span class="u">шт.</span></div>
+          <div class="spec-row"><span class="k">Силовой элемент</span><span class="v">Стеклопластик FRP, ⌀ 2.5 мм</span><span class="u">—</span></div>
+          <div class="spec-row"><span class="k">Тип модулей</span><span class="v">Свободные, гелезаполненные</span><span class="u">—</span></div>
+          <div class="spec-row"><span class="k">Силовая обмотка</span><span class="v">Арамидные нити Kevlar® 49</span><span class="u">—</span></div>
+          <div class="spec-row"><span class="k">Внешняя оболочка</span><span class="v">HDPE, UV-стабилизированный</span><span class="u">—</span></div>
+        </div>
+        <div class="group">
+          <div class="group-title">03 · Механика и эксплуатация</div>
+          <div class="spec-row"><span class="k">Внешний диаметр</span><span class="v">12.4 ± 0.3</span><span class="u">мм</span></div>
+          <div class="spec-row"><span class="k">Масса погонная</span><span class="v">142</span><span class="u">кг / км</span></div>
+          <div class="spec-row"><span class="k">Растягивающее усилие · max</span><span class="v">6 000</span><span class="u">N</span></div>
+          <div class="spec-row"><span class="k">Допустимый пролёт</span><span class="v">до 200</span><span class="u">m</span></div>
+          <div class="spec-row"><span class="k">Радиус изгиба · монтажный</span><span class="v">≥ 20 × ⌀</span><span class="u">мм</span></div>
+          <div class="spec-row"><span class="k">Радиус изгиба · эксплуатационный</span><span class="v">≥ 10 × ⌀</span><span class="u">мм</span></div>
+          <div class="spec-row"><span class="k">Температура эксплуатации</span><span class="v">−40 … +70</span><span class="u">°C</span></div>
+          <div class="spec-row"><span class="k">Температура монтажа</span><span class="v">−15 … +50</span><span class="u">°C</span></div>
+        </div>
+        <div class="group">
+          <div class="group-title">04 · Поставка</div>
+          <div class="spec-row"><span class="k">Стандартная строительная длина</span><span class="v">4 000</span><span class="u">m</span></div>
+          <div class="spec-row"><span class="k">Барабан</span><span class="v">№ 18 / № 22 (по запросу)</span><span class="u">—</span></div>
+          <div class="spec-row"><span class="k">Маркировка</span><span class="v">Длина / название / партия / ⌀</span><span class="u">белая краска</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSTRUCTION -->
+  <section class="construct">
+    <div class="section-head">
+      <div>
+        <div class="section-num">N°03 — Конструкция</div>
+        <h2 class="section-title">Слои
+кабеля.</h2>
+      </div>
+    </div>
+    <div class="construct-grid">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.1px; color: var(--muted); line-height: 1.8;">
+        Поперечное сечение OM-024 в разрезе по стандарту IEC 60794-4. Все слои выполнены из диэлектрических материалов.
+      </div>
+      <div class="diagram-wrap">
+        <div class="diagram-svg">
+          <svg width="380" height="380" viewBox="0 0 380 380">
+            <defs>
+              <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#1a1a1a"/>
+                <stop offset="1" stop-color="#0a0a0a"/>
+              </radialGradient>
+            </defs>
+            <!-- outer sheath -->
+            <circle cx="190" cy="190" r="180" fill="url(#g1)" stroke="#111" stroke-width="1"/>
+            <!-- aramid layer -->
+            <circle cx="190" cy="190" r="158" fill="none" stroke="#facc15" stroke-width="14" stroke-dasharray="3 2" opacity="0.85"/>
+            <!-- water block -->
+            <circle cx="190" cy="190" r="138" fill="#f5e9d4"/>
+            <!-- modules ring -->
+            <g>
+              <circle cx="190" cy="60" r="30" fill="#ef4444" stroke="#111"/>
+              <circle cx="296" cy="120" r="30" fill="#3b82f6" stroke="#111"/>
+              <circle cx="296" cy="260" r="30" fill="#10b981" stroke="#111"/>
+              <circle cx="190" cy="320" r="30" fill="#f59e0b" stroke="#111"/>
+              <circle cx="84" cy="260" r="30" fill="#8b5cf6" stroke="#111"/>
+              <circle cx="84" cy="120" r="30" fill="#ec4899" stroke="#111"/>
+            </g>
+            <!-- inner tubes (fibers per module shown as dots) -->
+            <g fill="#fff" opacity="0.9">
+              <circle cx="190" cy="60" r="3"/><circle cx="180" cy="55" r="2"/><circle cx="200" cy="55" r="2"/>
+              <circle cx="296" cy="120" r="3"/><circle cx="288" cy="114" r="2"/><circle cx="304" cy="114" r="2"/>
+              <circle cx="296" cy="260" r="3"/><circle cx="288" cy="254" r="2"/><circle cx="304" cy="254" r="2"/>
+              <circle cx="190" cy="320" r="3"/><circle cx="180" cy="314" r="2"/><circle cx="200" cy="314" r="2"/>
+              <circle cx="84" cy="260" r="3"/><circle cx="76" cy="254" r="2"/><circle cx="92" cy="254" r="2"/>
+              <circle cx="84" cy="120" r="3"/><circle cx="76" cy="114" r="2"/><circle cx="92" cy="114" r="2"/>
+            </g>
+            <!-- central FRP -->
+            <circle cx="190" cy="190" r="30" fill="#00d6d6" stroke="#111" stroke-width="1.5"/>
+            <text x="190" y="194" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#111">FRP</text>
+
+            <!-- callouts -->
+            <g font-family="JetBrains Mono" font-size="11" fill="#666">
+              <line x1="220" y1="190" x2="370" y2="190" stroke="#ccc"/>
+              <text x="376" y="194">01 FRP</text>
+              <line x1="296" y1="100" x2="370" y2="60" stroke="#ccc"/>
+              <text x="376" y="63">02 Loose tube</text>
+              <line x1="296" y1="155" x2="370" y2="125" stroke="#ccc"/>
+              <text x="376" y="128">03 Gel</text>
+              <line x1="280" y1="220" x2="370" y2="240" stroke="#ccc"/>
+              <text x="376" y="243">04 Aramid</text>
+              <line x1="290" y1="300" x2="370" y2="320" stroke="#ccc"/>
+              <text x="376" y="323">05 HDPE</text>
+            </g>
+          </svg>
+        </div>
+        <div class="layer-list">
+          <h4>СЛОИ · СНАРУЖИ → ВНУТРЬ</h4>
+          <div class="layer">
+            <div class="layer-num">05</div>
+            <div class="layer-info">
+              <div class="name">HDPE оболочка</div>
+              <div class="desc">UV-стабилизированный PE, 1.8 мм</div>
+            </div>
+          </div>
+          <div class="layer">
+            <div class="layer-num">04</div>
+            <div class="layer-info">
+              <div class="name">Арамидная обмотка</div>
+              <div class="desc">Kevlar® 49 · силовой элемент</div>
+            </div>
+          </div>
+          <div class="layer">
+            <div class="layer-num">03</div>
+            <div class="layer-info">
+              <div class="name">Водоблок. лента</div>
+              <div class="desc">Набухающая, 0.4 мм</div>
+            </div>
+          </div>
+          <div class="layer">
+            <div class="layer-num">02</div>
+            <div class="layer-info">
+              <div class="name">6 × Loose tube</div>
+              <div class="desc">Гелезаполненные, до 24 волокон каждый</div>
+            </div>
+          </div>
+          <div class="layer">
+            <div class="layer-num">01</div>
+            <div class="layer-info">
+              <div class="name">Силовой элемент FRP</div>
+              <div class="desc">Стеклопластик ⌀ 2.5 мм</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLICATIONS -->
+  <section class="apps">
+    <div class="section-head">
+      <div>
+        <div class="section-num">N°04 — Применение</div>
+        <h2 class="section-title">Где
+используется.</h2>
+      </div>
+    </div>
+    <div class="apps-grid">
+      <div class="app-card">
+        <span class="num">01 / 04</span>
+        <div class="name">Магистральные ВОЛС</div>
+        <p>Линии связи общего пользования между АТС, узлами агрегации и базовыми станциями операторов.</p>
+      </div>
+      <div class="app-card">
+        <span class="num">02 / 04</span>
+        <div class="name">ЛЭП 6–500 kV</div>
+        <p>Подвес на опорах высоковольтных линий без риска индукции — полностью диэлектрическая конструкция.</p>
+      </div>
+      <div class="app-card">
+        <span class="num">03 / 04</span>
+        <div class="name">Последняя миля</div>
+        <p>Городская и сельская воздушная разводка от узлов агрегации к зданиям и дворовым шкафам.</p>
+      </div>
+      <div class="app-card">
+        <span class="num">04 / 04</span>
+        <div class="name">Контактная сеть ЖД</div>
+        <p>Подвес вдоль контактной сети железных дорог и метрополитена при высоких ЭМ-нагрузках.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTS -->
+  <section class="docs">
+    <div class="section-head">
+      <div>
+        <div class="section-num">N°05 — Документы</div>
+        <h2 class="section-title">Datasheet,
+сертификаты,
+3D.</h2>
+      </div>
+    </div>
+    <div class="docs-grid">
+      <a class="doc" href="#">
+        <span class="type">PDF · 2.4 MB <span class="arrow">↗</span></span>
+        <h4>Datasheet OM-024</h4>
+        <div class="meta"><span>RU · EN</span><span>rev. 2026.02</span></div>
+      </a>
+      <a class="doc" href="#">
+        <span class="type">PDF · 1.1 MB <span class="arrow">↗</span></span>
+        <h4>Сертификат ISO 9001</h4>
+        <div class="meta"><span>scope: GOC-UZ</span><span>до 2027</span></div>
+      </a>
+      <a class="doc" href="#">
+        <span class="type">PDF · 0.9 MB <span class="arrow">↗</span></span>
+        <h4>IEC 60794-4 · report</h4>
+        <div class="meta"><span>третья сторона</span><span>2025</span></div>
+      </a>
+      <a class="doc" href="#">
+        <span class="type">STEP · 4.8 MB <span class="arrow">↗</span></span>
+        <h4>3D-модель катушки</h4>
+        <div class="meta"><span>для проектировщиков</span><span>STEP / IGES</span></div>
+      </a>
+      <a class="doc" href="#">
+        <span class="type">DXF · 0.4 MB <span class="arrow">↗</span></span>
+        <h4>Чертёж сечения</h4>
+        <div class="meta"><span>2D · CAD</span><span>rev. 2026.02</span></div>
+      </a>
+      <a class="doc" href="#">
+        <span class="type">XLSX · 0.2 MB <span class="arrow">↗</span></span>
+        <h4>Прайс-лист 2026</h4>
+        <div class="meta"><span>RU · USD</span><span>01.03.2026</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="related">
+    <div class="section-head">
+      <div>
+        <div class="section-num">N°06 — Похожие</div>
+        <h2 class="section-title">Сопоставимые
+артикулы.</h2>
+      </div>
+    </div>
+    <div class="related-grid">
+      <a href="product.html" class="rcard">
+        <div class="img"><img src="assets/aerial.png" alt=""><span class="sku">SKU · OM-309</span></div>
+        <div class="info"><h4>ADSS Long-span</h4><div class="sub">Span до 1200 m · 24–144 волокон</div></div>
+        <div class="more"><span>Подробнее ↗</span><span class="price">$ 980 / км</span></div>
+      </a>
+      <a href="product.html" class="rcard">
+        <div class="img"><img src="assets/aerial.png" alt=""><span class="sku">SKU · OM-412</span></div>
+        <div class="info"><h4>OPGW грозозащитный</h4><div class="sub">Грозозащитный трос · 24–96 волокон</div></div>
+        <div class="more"><span>Подробнее ↗</span><span class="price">$ 1 880 / км</span></div>
+      </a>
+      <a href="product.html" class="rcard">
+        <div class="img"><img src="assets/drop.png" alt=""><span class="sku">SKU · OM-033</span></div>
+        <div class="info"><h4>ADSS Aramid Flat</h4><div class="sub">Flat · 1–12 волокон · FTTH</div></div>
+        <div class="more"><span>Подробнее ↗</span><span class="price">$ 120 / км</span></div>
+      </a>
+      <a href="product.html" class="rcard">
+        <div class="img"><img src="assets/indoor.png" alt=""><span class="sku">SKU · OM-118</span></div>
+        <div class="info"><h4>Underground Armored</h4><div class="sub">Armored · до 288 волокон</div></div>
+        <div class="more"><span>Подробнее ↗</span><span class="price">$ 2 100 / км</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <h3>Нужна другая конструкция или нестандартная длина?</h3>
+    <p>Производим под заказ за 10–14 дней. Минимальная партия 500 m. Маркировка и оболочка — на ваш выбор.</p>
+    <div class="actions">
+      <a class="btn btn-arrow" href="index.html#contact">Обсудить проект</a>
+      <a class="btn outline" href="catalog.html">К каталогу</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span class="footer-c">© 2019–2026 GOC-UZ · Joint Venture MSGOC × Uzbektelecom</span>
+    <div class="footer-links">
+      <a href="#">Политика</a>
+      <a href="#">Условия</a>
+      <a href="#">Сертификаты</a>
+      <a href="#">Designed by Webline</a>
+    </div>
+  </footer>
+
+</div>
+</div>
+</div>
+<script src="scale.js"></script>
+<script>
+  // Tabs scroll to corresponding section
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      const sections = document.querySelectorAll('.detail, .spec-section, .construct, .apps, .docs, .related');
+      const target = sections[i];
+      if (target) {
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 160, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
